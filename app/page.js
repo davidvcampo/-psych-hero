@@ -27,7 +27,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(30,95,134,0.2)] border border-ink/30">
+            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(31,69,114,0.2)] border border-ink/30">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-14 w-14" /></span>
               <span className="font-display text-lg leading-tight text-ink">
                 Psychology Majors&rsquo; Society
@@ -78,7 +78,7 @@ export default function HomePage() {
             ].map((c) => (
               <div
                 key={c.code}
-                className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(30,95,134,0.18)]`}
+                className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(31,69,114,0.18)]`}
               >
                 <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25" />
                 <span className="ml-3 rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">

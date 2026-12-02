@@ -18,7 +18,7 @@ export default function ResourceCard({ resource }) {
   return (
     <Wrapper
       {...wrapperProps}
-      className="group relative block rounded-sm border border-ink/15 bg-parchment-50 p-5 shadow-[3px_3px_0_0_rgba(30,95,134,0.14)] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_rgba(30,95,134,0.22)]"
+      className="group relative block rounded-sm border border-ink/15 bg-parchment-50 p-5 shadow-[3px_3px_0_0_rgba(31,69,114,0.14)] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_rgba(31,69,114,0.22)]"
     >
       {/* punch hole, catalog-card signature */}
       <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25 bg-parchment-100" />

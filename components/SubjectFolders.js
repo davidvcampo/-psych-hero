@@ -23,7 +23,7 @@ function Folder({ subject, count }) {
       >
         {subject.code}
       </span>
-      <div className="flex min-h-[116px] flex-col justify-between rounded-sm rounded-tl-none border border-ink/20 bg-parchment-100 p-4 shadow-[3px_3px_0_0_rgba(30,95,134,0.14)] transition group-hover:border-ink/60 group-hover:bg-parchment-50">
+      <div className="flex min-h-[116px] flex-col justify-between rounded-sm rounded-tl-none border border-ink/20 bg-parchment-100 p-4 shadow-[3px_3px_0_0_rgba(31,69,114,0.14)] transition group-hover:border-ink/60 group-hover:bg-parchment-50">
         <p className="line-clamp-3 font-display text-base leading-snug text-ink">
           {subject.name}
         </p>

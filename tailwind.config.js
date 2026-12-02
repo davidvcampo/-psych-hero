@@ -8,20 +8,20 @@ module.exports = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#1E5F86",
-          800: "#2C7BAA",
-          900: "#2670A0",
+          DEFAULT: "#1F4572",
+          800: "#2F5F95",
+          900: "#183A63",
         },
         parchment: {
-          DEFAULT: "#D6EEF3",
-          50: "#E9F6F9",
-          100: "#D6EEF3",
-          200: "#C2E6ED",
+          DEFAULT: "#DCE6F1",
+          50: "#EBF1F8",
+          100: "#DCE6F1",
+          200: "#C6D6E8",
         },
         gold: {
-          DEFAULT: "#B0E0E6",
-          light: "#D2EEF2",
-          dark: "#1F6485",
+          DEFAULT: "#96B3D2",
+          light: "#B9CDE2",
+          dark: "#2A5588",
         },
         sky: {
           DEFAULT: "#A9C8EF",
@@ -35,7 +35,7 @@ module.exports = {
         mono: ["var(--font-ibm-plex-mono)", "monospace"],
       },
       backgroundImage: {
-        "card-punch": "radial-gradient(circle, rgba(30,95,134,0.10) 0%, rgba(30,95,134,0.10) 60%, transparent 61%)",
+        "card-punch": "radial-gradient(circle, rgba(31,69,114,0.10) 0%, rgba(31,69,114,0.10) 60%, transparent 61%)",
       },
     },
   },
