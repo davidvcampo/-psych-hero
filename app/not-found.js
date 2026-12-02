@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100"
+        className="mt-6 rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30"
       >
         Back to the shelf
       </Link>

@@ -24,7 +24,7 @@ export default function ResourceCard({ resource }) {
       <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25 bg-parchment-100" />
 
       <div className="flex items-start justify-between pl-4">
-        <span className="rounded-sm bg-ink px-2 py-0.5 font-mono text-[11px] tracking-wide text-parchment-100">
+        <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] tracking-wide text-ink border border-ink/30">
           {resource.subjectCode}
         </span>
         <span className="font-mono text-[11px] text-ink/65">{resource.resourceType}</span>

@@ -39,7 +39,7 @@ export default function UploadPage() {
         </p>
         <Link
           href="/login"
-          className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100"
+          className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30"
         >
           Log in
         </Link>
@@ -146,7 +146,7 @@ export default function UploadPage() {
           approved.
         </p>
         <div className="mt-6 flex justify-center gap-4">
-          <Link href="/browse" className="rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100">
+          <Link href="/browse" className="rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
             Go to catalog
           </Link>
           <button
@@ -274,7 +274,7 @@ export default function UploadPage() {
             type="file"
             multiple
             onChange={addFiles}
-            className="mt-1 w-full rounded-sm border border-dashed border-ink/30 bg-parchment-50 px-3 py-4 font-body text-sm text-ink outline-none file:mr-4 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-1.5 file:font-body file:text-xs file:text-parchment-100"
+            className="mt-1 w-full rounded-sm border border-dashed border-ink/30 bg-parchment-50 px-3 py-4 font-body text-sm text-ink outline-none file:mr-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:font-body file:text-xs file:text-ink"
           />
           <p className="mt-1 font-body text-xs text-ink/45">
             PDF, DOCX, or images, up to 10MB each. Add up to {MAX_FILES_PER_LESSON} files and
@@ -389,7 +389,7 @@ export default function UploadPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100 transition hover:bg-ink-800 disabled:opacity-60"
+          className="w-full rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light disabled:opacity-60 border border-ink/30"
         >
           {busy ? progress || "Filing…" : "File this resource"}
         </button>

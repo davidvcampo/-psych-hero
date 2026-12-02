@@ -49,7 +49,7 @@ export default function AdminPage() {
           <code className="rounded bg-parchment-100 px-1.5 py-0.5 font-mono text-xs">moderator</code> in
           Firestore.
         </p>
-        <Link href="/browse" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100">
+        <Link href="/browse" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
           Back to catalog
         </Link>
       </div>
@@ -138,7 +138,7 @@ export default function AdminPage() {
           <div key={r.id} className="rounded-sm border border-ink/15 bg-parchment-50 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span className="rounded-sm bg-ink px-2 py-0.5 font-mono text-[11px] text-parchment-100">
+                <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
                   {r.subjectCode}
                 </span>
                 <h3 className="mt-2 font-display text-lg text-ink">{r.title}</h3>
@@ -173,7 +173,7 @@ export default function AdminPage() {
               <button
                 onClick={() => handleApprove(r)}
                 disabled={busyId === r.id}
-                className="rounded-full bg-ink px-5 py-2 font-body text-xs font-medium text-parchment-100 disabled:opacity-60"
+                className="rounded-full bg-gold px-5 py-2 font-body text-xs font-medium text-ink disabled:opacity-60 border border-ink/30"
               >
                 Approve
               </button>
@@ -213,7 +213,7 @@ export default function AdminPage() {
             className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-5 py-4"
           >
             <div className="min-w-0">
-              <span className="rounded-sm bg-ink px-2 py-0.5 font-mono text-[11px] text-parchment-100">
+              <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
                 {r.subjectCode}
               </span>
               <p className="mt-2 truncate font-display text-base text-ink">{r.title}</p>

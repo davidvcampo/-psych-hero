@@ -33,7 +33,7 @@ function LessonContent() {
         <p className="mt-3 font-body text-ink/85">
           It may still be waiting for moderation, or the link is wrong.
         </p>
-        <Link href="/#folders" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100">
+        <Link href="/#folders" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
           Back to the subject folders
         </Link>
       </div>

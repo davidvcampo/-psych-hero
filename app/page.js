@@ -27,11 +27,11 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-ink px-4 py-3 shadow-[4px_4px_0_0_rgba(30,95,134,0.2)]">
-              <Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-16 w-16" />
-              <span className="font-display text-lg leading-tight text-parchment-100">
+            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(30,95,134,0.2)] border border-ink/30">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-14 w-14" /></span>
+              <span className="font-display text-lg leading-tight text-ink">
                 Psychology Majors&rsquo; Society
-                <span className="block font-mono text-[11px] tracking-wide text-gold">MSU-GSC</span>
+                <span className="block font-mono text-[11px] tracking-wide text-ink/80">MSU-GSC</span>
               </span>
             </div>
             <br />
@@ -50,7 +50,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#folders"
-                className="rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100 transition hover:bg-ink-800"
+                className="rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light border border-ink/30"
               >
                 Open a subject folder
               </a>
@@ -81,7 +81,7 @@ export default function HomePage() {
                 className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(30,95,134,0.18)]`}
               >
                 <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25" />
-                <span className="ml-3 rounded-sm bg-ink px-2 py-0.5 font-mono text-[11px] text-parchment-100">
+                <span className="ml-3 rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
                   {c.code}
                 </span>
                 <p className="ml-3 mt-4 font-display text-base text-ink">{c.label}</p>
@@ -137,15 +137,15 @@ export default function HomePage() {
       </section>
 
       {/* How it works — a real sequence, so numbers are earned */}
-      <section className="border-y border-ink/10 bg-ink-900 py-20 text-parchment-100">
+      <section className="border-y border-ink/15 bg-gold py-20 text-ink">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-2xl">How a submission gets shelved</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
             {steps.map((s) => (
               <div key={s.n}>
-                <span className="font-display text-3xl text-gold">{s.n}</span>
+                <span className="font-display text-3xl text-ink/70">{s.n}</span>
                 <h3 className="mt-3 font-display text-lg">{s.title}</h3>
-                <p className="mt-2 font-body text-sm text-parchment-100/65">{s.body}</p>
+                <p className="mt-2 font-body text-sm text-ink/85">{s.body}</p>
               </div>
             ))}
           </div>
@@ -163,7 +163,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/upload"
-            className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100 transition hover:bg-ink-800"
+            className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light border border-ink/30"
           >
             File a resource
           </Link>

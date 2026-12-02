@@ -7,9 +7,9 @@ import { SUBJECTS, TRACKS } from "@/lib/constants";
 
 // Tab color per track, so the two big groups read apart at a glance.
 const TAB_STYLE = {
-  major: "bg-ink text-parchment-100",
-  ge: "bg-gold text-ink-900",
-  other: "bg-sky-deep text-parchment-50",
+  major: "bg-gold text-ink border border-ink/30",
+  ge: "bg-parchment-200 text-ink",
+  other: "bg-gold-light text-ink",
 };
 
 function Folder({ subject, count }) {

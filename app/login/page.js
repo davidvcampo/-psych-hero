@@ -107,7 +107,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100 transition hover:bg-ink-800 disabled:opacity-60"
+          className="w-full rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light disabled:opacity-60 border border-ink/30"
         >
           {busy ? "Logging in…" : "Log in"}
         </button>
