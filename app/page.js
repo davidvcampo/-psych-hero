@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import SubjectFolders from "@/components/SubjectFolders";
 
 const steps = [
@@ -26,6 +27,14 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
+            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-ink px-4 py-3 shadow-[4px_4px_0_0_rgba(27,46,92,0.18)]">
+              <Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-16 w-16" />
+              <span className="font-display text-lg leading-tight text-parchment-100">
+                Psychology Majors&rsquo; Society
+                <span className="block font-mono text-[11px] tracking-wide text-gold">MSU-GSC</span>
+              </span>
+            </div>
+            <br />
             <span className="inline-block rounded-sm border border-ink/20 bg-parchment-100 px-3 py-1 font-mono text-xs tracking-wide text-ink/70">
               PSYMS · COMMITTEE ON ACADEMIC MATTERS
             </span>

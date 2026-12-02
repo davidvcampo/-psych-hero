@@ -13,15 +13,15 @@ module.exports = {
           900: "#10203F",
         },
         parchment: {
-          DEFAULT: "#F6F1E4",
-          50: "#FBF8F1",
-          100: "#F6F1E4",
-          200: "#ECE3CC",
+          DEFAULT: "#E3F3F7",
+          50: "#F3FAFC",
+          100: "#E3F3F7",
+          200: "#C9E6EE",
         },
         gold: {
-          DEFAULT: "#C2A94E",
-          light: "#DBC583",
-          dark: "#967D34",
+          DEFAULT: "#B0E0E6",
+          light: "#D2EEF2",
+          dark: "#1F6485",
         },
         sky: {
           DEFAULT: "#A9C8EF",

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useAuth } from "./AuthProvider";
 
@@ -16,13 +17,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-900/10 bg-parchment-50/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-gold/30 bg-ink text-parchment-100">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-gold bg-ink font-display text-lg text-parchment-100">
-            Ψ
-          </span>
-          <span className="font-display text-xl tracking-tight text-ink">
+          <Image src="/psyms-logo.png" alt="PSYMS logo" width={44} height={44} priority className="h-11 w-11" />
+          <span className="font-display text-xl tracking-tight text-parchment-100">
             Psych Hero
           </span>
         </Link>
@@ -32,7 +31,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="font-body text-sm font-medium text-ink/70 transition hover:text-ink"
+              className="font-body text-sm font-medium text-parchment-100/80 transition hover:text-gold"
             >
               {l.label}
             </Link>
@@ -40,7 +39,7 @@ export default function Navbar() {
           {profile?.role === "moderator" && (
             <Link
               href="/admin"
-              className="font-body text-sm font-medium text-gold-dark transition hover:text-ink"
+              className="font-body text-sm font-medium text-gold transition hover:text-white"
             >
               Moderation
             </Link>
@@ -50,12 +49,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           {user ? (
             <>
-              <span className="font-mono text-xs text-ink/60">
+              <span className="font-mono text-xs text-parchment-100/70">
                 {profile?.name || user.email}
               </span>
               <button
                 onClick={signOut}
-                className="rounded-full border border-ink/20 px-4 py-1.5 font-body text-sm text-ink transition hover:bg-ink hover:text-parchment-100"
+                className="rounded-full border border-gold/60 px-4 py-1.5 font-body text-sm text-gold transition hover:bg-gold hover:text-ink"
               >
                 Log out
               </button>
@@ -64,13 +63,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="font-body text-sm font-medium text-ink/70 hover:text-ink"
+                className="font-body text-sm font-medium text-parchment-100/80 hover:text-gold"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full bg-ink px-4 py-1.5 font-body text-sm text-parchment-100 transition hover:bg-ink-800"
+                className="rounded-full bg-gold px-4 py-1.5 font-body text-sm font-medium text-ink transition hover:bg-gold-light"
               >
                 Join PsychHero
               </Link>
@@ -79,38 +78,38 @@ export default function Navbar() {
         </div>
 
         <button
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 md:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
         >
-          <span className="font-body text-ink">{open ? "×" : "≡"}</span>
+          <span className="font-body text-gold">{open ? "×" : "≡"}</span>
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-ink-900/10 bg-parchment-50 px-5 py-4 md:hidden">
+        <div className="border-t border-gold/20 bg-ink px-5 py-4 md:hidden">
           <div className="flex flex-col gap-4">
             {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-body text-ink/80">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-body text-parchment-100/90">
                 {l.label}
               </Link>
             ))}
             {profile?.role === "moderator" && (
-              <Link href="/admin" onClick={() => setOpen(false)} className="font-body text-gold-dark">
+              <Link href="/admin" onClick={() => setOpen(false)} className="font-body text-gold">
                 Moderation
               </Link>
             )}
-            <div className="mt-2 border-t border-ink-900/10 pt-4">
+            <div className="mt-2 border-t border-gold/20 pt-4">
               {user ? (
-                <button onClick={signOut} className="font-body text-ink/80">
+                <button onClick={signOut} className="font-body text-parchment-100/90">
                   Log out ({profile?.name || user.email})
                 </button>
               ) : (
                 <div className="flex gap-4">
-                  <Link href="/login" onClick={() => setOpen(false)} className="font-body text-ink/80">
+                  <Link href="/login" onClick={() => setOpen(false)} className="font-body text-parchment-100/90">
                     Log in
                   </Link>
-                  <Link href="/signup" onClick={() => setOpen(false)} className="font-body text-ink">
+                  <Link href="/signup" onClick={() => setOpen(false)} className="font-body font-medium text-gold">
                     Join
                   </Link>
                 </div>
