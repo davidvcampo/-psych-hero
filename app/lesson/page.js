@@ -23,14 +23,14 @@ function LessonContent() {
   }, [id]);
 
   if (loading) {
-    return <div className="mx-auto max-w-3xl px-5 py-24 text-center font-body text-sm text-ink/50">Opening the lesson…</div>;
+    return <div className="mx-auto max-w-3xl px-5 py-24 text-center font-body text-sm text-ink/65">Opening the lesson…</div>;
   }
 
   if (!resource) {
     return (
       <div className="mx-auto max-w-lg px-5 py-24 text-center">
         <h1 className="font-display text-2xl text-ink">This lesson isn&rsquo;t available.</h1>
-        <p className="mt-3 font-body text-ink/60">
+        <p className="mt-3 font-body text-ink/85">
           It may still be waiting for moderation, or the link is wrong.
         </p>
         <Link href="/#folders" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-body text-sm font-medium text-parchment-100">
@@ -51,7 +51,7 @@ function LessonContent() {
     <div className="mx-auto max-w-3xl px-5 py-14">
       <Link
         href={`/browse?subject=${encodeURIComponent(resource.subjectCode)}`}
-        className="font-body text-sm text-ink/60 hover:text-ink"
+        className="font-body text-sm text-ink/85 hover:text-ink"
       >
         &larr; {resource.subjectCode} folder
       </Link>
@@ -63,7 +63,7 @@ function LessonContent() {
       )}
 
       <h1 className="mt-3 font-display text-3xl text-ink">{resource.title}</h1>
-      <p className="mt-2 font-body text-ink/60">
+      <p className="mt-2 font-body text-ink/85">
         {resource.subjectCode} &middot; {resource.subjectName} &middot; {resource.yearLevel} &middot; {resource.resourceType}
       </p>
       <p className="mt-1 font-body text-sm text-ink/45">
@@ -81,7 +81,7 @@ function LessonContent() {
                 className="flex items-center justify-between gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-4 py-3 font-body text-sm text-ink hover:border-ink/50"
               >
                 <span className="truncate">{f.name}</span>
-                <span className="shrink-0 text-ink/50">{f.type === "link" ? "Open in Google Drive" : "Open"}</span>
+                <span className="shrink-0 text-ink/65">{f.type === "link" ? "Open in Google Drive" : "Open"}</span>
               </a>
             </li>
           ))}
@@ -114,7 +114,7 @@ function LessonContent() {
 
 export default function LessonPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-3xl px-5 py-24 text-center font-body text-sm text-ink/50">Opening the lesson…</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-3xl px-5 py-24 text-center font-body text-sm text-ink/65">Opening the lesson…</div>}>
       <LessonContent />
     </Suspense>
   );

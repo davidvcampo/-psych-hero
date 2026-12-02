@@ -8,9 +8,9 @@ module.exports = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#1B2E5C",
-          800: "#2A458A",
-          900: "#10203F",
+          DEFAULT: "#1E5F86",
+          800: "#2C7BAA",
+          900: "#2670A0",
         },
         parchment: {
           DEFAULT: "#E3F3F7",
@@ -35,7 +35,7 @@ module.exports = {
         mono: ["var(--font-ibm-plex-mono)", "monospace"],
       },
       backgroundImage: {
-        "card-punch": "radial-gradient(circle, rgba(27,46,92,0.08) 0%, rgba(27,46,92,0.08) 60%, transparent 61%)",
+        "card-punch": "radial-gradient(circle, rgba(30,95,134,0.10) 0%, rgba(30,95,134,0.10) 60%, transparent 61%)",
       },
     },
   },

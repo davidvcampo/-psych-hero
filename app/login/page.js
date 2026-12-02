@@ -48,9 +48,9 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-5 py-16">
-      <span className="font-mono text-xs text-ink/50">WELCOME BACK</span>
+      <span className="font-mono text-xs text-ink/65">WELCOME BACK</span>
       <h1 className="mt-2 font-display text-3xl text-ink">Log in to Psych Hero</h1>
-      <p className="mt-2 font-body text-sm text-ink/60">
+      <p className="mt-2 font-body text-sm text-ink/85">
         Use the account you registered with PsyMS.
       </p>
 
@@ -66,7 +66,7 @@ export default function LoginPage() {
 
       <div className="my-6 flex items-center gap-3">
         <div className="h-px flex-1 bg-ink/15" />
-        <span className="font-mono text-xs text-ink/40">OR</span>
+        <span className="font-mono text-xs text-ink/65">OR</span>
         <div className="h-px flex-1 bg-ink/15" />
       </div>
 
@@ -113,7 +113,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="mt-6 font-body text-sm text-ink/60">
+      <p className="mt-6 font-body text-sm text-ink/85">
         New here?{" "}
         <Link href="/signup" className="font-medium text-ink underline">
           Create an account

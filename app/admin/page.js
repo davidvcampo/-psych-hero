@@ -36,14 +36,14 @@ export default function AdminPage() {
   }, [profile]);
 
   if (loading) {
-    return <div className="mx-auto max-w-lg px-5 py-24 text-center font-body text-ink/50">Loading…</div>;
+    return <div className="mx-auto max-w-lg px-5 py-24 text-center font-body text-ink/65">Loading…</div>;
   }
 
   if (!user || profile?.role !== "moderator") {
     return (
       <div className="mx-auto max-w-lg px-5 py-24 text-center">
         <h1 className="font-display text-2xl text-ink">Moderators only</h1>
-        <p className="mt-3 font-body text-ink/60">
+        <p className="mt-3 font-body text-ink/85">
           This queue is for Committee on Academic Matters members. Ask a
           current admin to set your account role to{" "}
           <code className="rounded bg-parchment-100 px-1.5 py-0.5 font-mono text-xs">moderator</code> in
@@ -123,13 +123,13 @@ export default function AdminPage() {
     <div className="mx-auto max-w-4xl px-5 py-14">
       <span className="font-mono text-xs text-gold-dark">MODERATION QUEUE</span>
       <h1 className="mt-2 font-display text-3xl text-ink">Pending submissions</h1>
-      <p className="mt-2 font-body text-ink/60">
+      <p className="mt-2 font-body text-ink/85">
         {pending.length} waiting for review.
       </p>
 
       <div className="mt-8 space-y-4">
         {pending.length === 0 && (
-          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-12 text-center font-body text-sm text-ink/50">
+          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-12 text-center font-body text-sm text-ink/65">
             Queue is clear.
           </p>
         )}
@@ -142,11 +142,11 @@ export default function AdminPage() {
                   {r.subjectCode}
                 </span>
                 <h3 className="mt-2 font-display text-lg text-ink">{r.title}</h3>
-                <p className="mt-1 font-body text-sm text-ink/60">
+                <p className="mt-1 font-body text-sm text-ink/85">
                   {r.resourceType} &middot; {r.yearLevel} &middot; filed by {r.uploaderName}
                 </p>
                 {r.notes && (
-                  <p className="mt-2 font-body text-sm italic text-ink/50">&ldquo;{r.notes}&rdquo;</p>
+                  <p className="mt-2 font-body text-sm italic text-ink/65">&ldquo;{r.notes}&rdquo;</p>
                 )}
               </div>
               {getResourceFiles(r).length > 1 ? (
@@ -190,7 +190,7 @@ export default function AdminPage() {
       </div>
 
       <h2 className="mt-16 font-display text-2xl text-ink">Published</h2>
-      <p className="mt-2 font-body text-ink/60">
+      <p className="mt-2 font-body text-ink/85">
         {published.length} on the site. Remove anything you don&rsquo;t want there anymore.
       </p>
       <input
@@ -203,7 +203,7 @@ export default function AdminPage() {
 
       <div className="mt-6 space-y-3">
         {publishedShown.length === 0 && (
-          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-8 text-center font-body text-sm text-ink/50">
+          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-8 text-center font-body text-sm text-ink/65">
             Nothing matches.
           </p>
         )}
@@ -236,13 +236,13 @@ export default function AdminPage() {
       </div>
 
       <h2 className="mt-16 font-display text-2xl text-ink">Removed</h2>
-      <p className="mt-2 max-w-xl font-body text-ink/60">
+      <p className="mt-2 max-w-xl font-body text-ink/85">
         Hidden from the site but still stored. Restore one to publish it again, or delete the record for good. Files stay in Cloudinary until you delete them there.
       </p>
 
       <div className="mt-6 space-y-3">
         {removed.length === 0 && (
-          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-8 text-center font-body text-sm text-ink/50">
+          <p className="rounded-sm border border-dashed border-ink/25 px-6 py-8 text-center font-body text-sm text-ink/65">
             Nothing removed.
           </p>
         )}

@@ -27,7 +27,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-ink px-4 py-3 shadow-[4px_4px_0_0_rgba(27,46,92,0.18)]">
+            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-ink px-4 py-3 shadow-[4px_4px_0_0_rgba(30,95,134,0.2)]">
               <Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-16 w-16" />
               <span className="font-display text-lg leading-tight text-parchment-100">
                 Psychology Majors&rsquo; Society
@@ -35,13 +35,13 @@ export default function HomePage() {
               </span>
             </div>
             <br />
-            <span className="inline-block rounded-sm border border-ink/20 bg-parchment-100 px-3 py-1 font-mono text-xs tracking-wide text-ink/70">
+            <span className="inline-block rounded-sm border border-ink/20 bg-parchment-100 px-3 py-1 font-mono text-xs tracking-wide text-ink/85">
               PSYMS · COMMITTEE ON ACADEMIC MATTERS
             </span>
             <h1 className="mt-6 font-display text-4xl leading-[1.1] text-ink sm:text-5xl">
               A shelf of notes and reviewers, catalogued by course.
             </h1>
-            <p className="mt-5 max-w-md font-body text-ink/70">
+            <p className="mt-5 max-w-md font-body text-ink/85">
               Psych Hero is where PsyMS keeps the reviewers, modules, and
               notes that used to live scattered across group chats and hard
               drives — organized by subject code, filed by students, and
@@ -78,14 +78,14 @@ export default function HomePage() {
             ].map((c) => (
               <div
                 key={c.code}
-                className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(27,46,92,0.15)]`}
+                className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(30,95,134,0.18)]`}
               >
                 <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25" />
                 <span className="ml-3 rounded-sm bg-ink px-2 py-0.5 font-mono text-[11px] text-parchment-100">
                   {c.code}
                 </span>
                 <p className="ml-3 mt-4 font-display text-base text-ink">{c.label}</p>
-                <div className="ml-3 mt-6 border-t border-dashed border-ink/20 pt-2 font-mono text-[10px] text-ink/40">
+                <div className="ml-3 mt-6 border-t border-dashed border-ink/20 pt-2 font-mono text-[10px] text-ink/65">
                   FILED &middot; PSYMS LIBRARY
                 </div>
               </div>
@@ -99,11 +99,11 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl text-ink">Browse by subject</h2>
-            <p className="mt-2 max-w-lg font-body text-ink/65">
+            <p className="mt-2 max-w-lg font-body text-ink/85">
               Open a folder to see everything filed under that subject.
             </p>
           </div>
-          <Link href="/browse" className="font-body text-sm font-medium text-ink/60 hover:text-ink">
+          <Link href="/browse" className="font-body text-sm font-medium text-ink/85 hover:text-ink">
             Rather search? Go to the catalog &rarr;
           </Link>
         </div>
@@ -118,7 +118,7 @@ export default function HomePage() {
           <div>
             <h2 className="font-display text-2xl text-ink">Why this exists</h2>
           </div>
-          <div className="md:col-span-2 space-y-4 font-body text-ink/70">
+          <div className="md:col-span-2 space-y-4 font-body text-ink/85">
             <p>
               Every batch rebuilds the same reviewers from scratch, because
               the good ones never leave the group chat they were posted in.
@@ -158,7 +158,7 @@ export default function HomePage() {
           <h2 className="font-display text-2xl text-ink">
             Have a reviewer sitting in your files?
           </h2>
-          <p className="mx-auto mt-3 max-w-md font-body text-ink/70">
+          <p className="mx-auto mt-3 max-w-md font-body text-ink/85">
             File it once, and every batch after yours gets to use it too.
           </p>
           <Link

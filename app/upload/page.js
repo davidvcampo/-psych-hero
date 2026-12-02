@@ -26,14 +26,14 @@ export default function UploadPage() {
   const [done, setDone] = useState(false);
 
   if (loading) {
-    return <div className="mx-auto max-w-lg px-5 py-24 text-center font-body text-ink/50">Loading…</div>;
+    return <div className="mx-auto max-w-lg px-5 py-24 text-center font-body text-ink/65">Loading…</div>;
   }
 
   if (!user) {
     return (
       <div className="mx-auto max-w-lg px-5 py-24 text-center">
         <h1 className="font-display text-2xl text-ink">Log in to file a resource</h1>
-        <p className="mt-3 font-body text-ink/60">
+        <p className="mt-3 font-body text-ink/85">
           Filing rights are for registered PsyMS members, so we can credit
           your contribution.
         </p>
@@ -140,7 +140,7 @@ export default function UploadPage() {
         <h1 className="mt-2 font-display text-2xl text-ink">
           Sent to moderation.
         </h1>
-        <p className="mt-3 font-body text-ink/60">
+        <p className="mt-3 font-body text-ink/85">
           The Committee on Academic Matters will review it before it appears
           in the catalog. You&rsquo;ll see it under Browse once it&rsquo;s
           approved.
@@ -169,9 +169,9 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-14">
-      <span className="font-mono text-xs text-ink/50">CONTRIBUTE</span>
+      <span className="font-mono text-xs text-ink/65">CONTRIBUTE</span>
       <h1 className="mt-2 font-display text-3xl text-ink">File a resource</h1>
-      <p className="mt-2 font-body text-ink/60">
+      <p className="mt-2 font-body text-ink/85">
         Notes, reviewers, modules, syllabi, or practice sets — tag it right
         and the next batch will find it.
       </p>
@@ -288,9 +288,9 @@ export default function UploadPage() {
                   key={`${f.name}-${i}`}
                   className="flex items-center gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-3 py-2 font-body text-sm text-ink"
                 >
-                  <span className="w-5 text-right font-mono text-xs text-ink/40">{i + 1}</span>
+                  <span className="w-5 text-right font-mono text-xs text-ink/65">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate">{f.name}</span>
-                  <span className="shrink-0 text-xs text-ink/40">
+                  <span className="shrink-0 text-xs text-ink/65">
                     {(f.size / 1024 / 1024).toFixed(1)} MB
                   </span>
                   <button
@@ -298,7 +298,7 @@ export default function UploadPage() {
                     onClick={() => moveFile(i, -1)}
                     disabled={i === 0 || busy}
                     aria-label={`Move ${f.name} up`}
-                    className="rounded-sm px-1.5 text-ink/60 hover:text-ink disabled:opacity-30"
+                    className="rounded-sm px-1.5 text-ink/85 hover:text-ink disabled:opacity-30"
                   >
                     &uarr;
                   </button>
@@ -307,7 +307,7 @@ export default function UploadPage() {
                     onClick={() => moveFile(i, 1)}
                     disabled={i === files.length - 1 || busy}
                     aria-label={`Move ${f.name} down`}
-                    className="rounded-sm px-1.5 text-ink/60 hover:text-ink disabled:opacity-30"
+                    className="rounded-sm px-1.5 text-ink/85 hover:text-ink disabled:opacity-30"
                   >
                     &darr;
                   </button>
@@ -316,7 +316,7 @@ export default function UploadPage() {
                     onClick={() => removeFile(i)}
                     disabled={busy}
                     aria-label={`Remove ${f.name}`}
-                    className="rounded-sm px-1.5 text-ink/60 hover:text-red-700 disabled:opacity-30"
+                    className="rounded-sm px-1.5 text-ink/85 hover:text-red-700 disabled:opacity-30"
                   >
                     Remove
                   </button>
@@ -372,7 +372,7 @@ export default function UploadPage() {
                     onClick={() => removeLink(i)}
                     disabled={busy}
                     aria-label={`Remove link ${url}`}
-                    className="rounded-sm px-1.5 text-ink/60 hover:text-red-700 disabled:opacity-30"
+                    className="rounded-sm px-1.5 text-ink/85 hover:text-red-700 disabled:opacity-30"
                   >
                     Remove
                   </button>

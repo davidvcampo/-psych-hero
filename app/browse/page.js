@@ -47,13 +47,13 @@ function BrowseContent() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-14">
-      <Link href="/#folders" className="font-body text-sm text-ink/60 hover:text-ink">
+      <Link href="/#folders" className="font-body text-sm text-ink/85 hover:text-ink">
         &larr; All subject folders
       </Link>
       <h1 className="mt-3 font-display text-3xl text-ink">
         {selected ? `${selected.code} · ${selected.name}` : "Browse resources"}
       </h1>
-      <p className="mt-2 max-w-lg font-body text-ink/60">
+      <p className="mt-2 max-w-lg font-body text-ink/85">
         {selected
           ? "Everything filed under this subject. Use the filters to narrow it down."
           : "Every card here has passed moderation. Search by title or subject, or narrow it down with the filters."}
@@ -113,11 +113,11 @@ function BrowseContent() {
       {/* Results */}
       <div className="mt-10">
         {loading ? (
-          <p className="font-body text-sm text-ink/50">Loading the catalog…</p>
+          <p className="font-body text-sm text-ink/65">Loading the catalog…</p>
         ) : filtered.length === 0 ? (
           <div className="rounded-sm border border-dashed border-ink/25 px-6 py-16 text-center">
             <p className="font-display text-lg text-ink">Nothing filed here yet.</p>
-            <p className="mt-2 font-body text-sm text-ink/60">
+            <p className="mt-2 font-body text-sm text-ink/85">
               Be the first to add a resource here.
             </p>
           </div>
@@ -135,7 +135,7 @@ function BrowseContent() {
 
 export default function BrowsePage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-5 py-14 font-body text-sm text-ink/50">Loading the catalog…</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-5 py-14 font-body text-sm text-ink/65">Loading the catalog…</div>}>
       <BrowseContent />
     </Suspense>
   );
