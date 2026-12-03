@@ -28,7 +28,7 @@ export default function HomePage() {
         {/* PSYMS seal watermark: centered behind the text on phones, set to the right on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[120vw] w-[120vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-[0.22] md:left-auto md:right-[-60px] md:translate-x-0 md:opacity-[0.3] lg:right-[2%]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[120vw] w-[120vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-[0.10] md:left-auto md:right-[-60px] md:translate-x-0 md:opacity-[0.14] lg:right-[2%]"
           style={{ backgroundImage: "url(/psyms-seal.webp)" }}
         />
         <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
