@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero: a catalog drawer of tabbed cards */}
-      <section className="tex-hero relative overflow-hidden border-b border-ink/10">
+      <section className="relative overflow-hidden border-b border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
             <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(31,69,114,0.2)] border border-ink/30">
@@ -95,7 +95,7 @@ export default function HomePage() {
       </section>
 
       {/* Subject folders */}
-      <section id="folders" className="tex-contour scroll-mt-20"><div className="mx-auto max-w-6xl px-5 py-20">
+      <section id="folders" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl text-ink">Browse by subject</h2>
@@ -110,10 +110,10 @@ export default function HomePage() {
         <div className="mt-10">
           <SubjectFolders />
         </div>
-      </div></section>
+      </section>
 
       {/* Rationale */}
-      <section className="tex-stipple border-t border-ink/10">
+      <section className="border-t border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-3">
           <div>
             <h2 className="font-display text-2xl text-ink">Why this exists</h2>
@@ -137,7 +137,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works — a real sequence, so numbers are earned */}
-      <section className="tex-halftone border-y border-ink/15 py-20 text-ink">
+      <section className="border-y border-ink/15 bg-gold py-20 text-ink">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-2xl">How a submission gets shelved</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
@@ -153,7 +153,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="tex-dither"><div className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 pb-24">
         <div className="rounded-sm border border-ink/15 bg-parchment-100 p-10 text-center">
           <h2 className="font-display text-2xl text-ink">
             Have a reviewer sitting in your files?
@@ -168,7 +168,7 @@ export default function HomePage() {
             File a resource
           </Link>
         </div>
-      </div></section>
+      </section>
     </div>
   );
 }

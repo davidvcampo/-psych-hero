@@ -8,28 +8,7 @@ html {
 
 body {
   background-color: #DCE6F1;
-  background-image: url("/bg/grain.webp");
-  background-size: cover;
-  background-attachment: fixed;
 }
-
-/* Textured backgrounds (Pantone Powder Blue family). Text stays dark blue. */
-.tex-hero { background: #DCE6F1 url("/bg/hero-seal.webp") no-repeat 78% center / cover; }
-.tex-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(220,230,241,0.72) 0%, rgba(220,230,241,0.35) 45%, rgba(220,230,241,0) 70%); }
-@media (max-width: 767px) {
-  .tex-hero { background-position: 70% 30%; }
-  .tex-hero::before { background: rgba(220,230,241,0.62); }
-}
-.tex-hero > * { position: relative; }
-.tex-grain { background: #B9CDE2 url("/bg/grain.webp") center / cover; }
-.tex-contour { background: #E6EEF6 url("/bg/contour.webp") center / cover; }
-.tex-stipple { background: #EBF1F8 url("/bg/stipple.webp") center / cover; }
-.tex-halftone { background: #96B3D2 url("/bg/halftone.webp") center / cover; }
-.tex-dither { background: #EBF1F8 url("/bg/dither.webp") center / cover; }
-.tex-blueprint { background: #EBF1F8 url("/bg/blueprint.webp") center / cover; }
-.tex-fluted { background: #96B3D2 url("/bg/fluted.webp") center / cover; }
-
 
 @media (prefers-reduced-motion: reduce) {
   html {

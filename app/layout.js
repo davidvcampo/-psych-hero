@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-screen flex-col font-body text-charcoal">
         <AuthProvider>
           <Navbar />
-          <main className="flex flex-1 flex-col">{children}</main>
+          <main className="flex-1">{children}</main>
           <Footer />
         </AuthProvider>
       </body>
