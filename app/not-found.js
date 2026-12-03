@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-5 text-center">
+    <div className="tex-halftone flex flex-1 flex-col justify-center"><div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-5 text-center">
       <span className="font-mono text-xs text-ink/65">CARD NOT FOUND</span>
       <h1 className="mt-2 font-display text-3xl text-ink">
         Nothing filed under that call number.
@@ -16,6 +16,6 @@ export default function NotFound() {
       >
         Back to the shelf
       </Link>
-    </div>
+    </div></div>
   );
 }

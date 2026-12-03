@@ -17,7 +17,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/20 bg-gold text-ink">
+    <header className="sticky top-0 z-40 tex-grain border-b border-ink/20 bg-gold text-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="PSYMS logo" width={44} height={44} priority className="h-10 w-10" /></span>
