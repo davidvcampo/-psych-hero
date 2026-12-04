@@ -149,24 +149,13 @@ export default function AdminPage() {
                   <p className="mt-2 font-body text-sm italic text-ink/65">&ldquo;{r.notes}&rdquo;</p>
                 )}
               </div>
-              {getResourceFiles(r).length > 1 ? (
-                <Link
-                  href={`/lesson?id=${r.id}`}
-                  target="_blank"
-                  className="rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs text-ink hover:border-ink"
-                >
-                  Preview lesson ({getResourceFiles(r).length} files)
-                </Link>
-              ) : (
-                <a
-                  href={r.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs text-ink hover:border-ink"
-                >
-                  Preview file
-                </a>
-              )}
+              <Link
+                href={`/lesson?id=${r.id}`}
+                target="_blank"
+                className="rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs text-ink hover:border-ink"
+              >
+                {getResourceFiles(r).length > 1 ? `Preview lesson (${getResourceFiles(r).length} files)` : "Preview file"}
+              </Link>
             </div>
 
             <div className="mt-4 flex gap-3 border-t border-dashed border-ink/15 pt-4">

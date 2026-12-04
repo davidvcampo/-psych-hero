@@ -10,10 +10,9 @@ export default function ResourceCard({ resource }) {
 
   const fileCount = getResourceFiles(resource).length;
   const isLesson = fileCount > 1;
-  const Wrapper = isLesson ? Link : "a";
-  const wrapperProps = isLesson
-    ? { href: `/lesson?id=${resource.id}` }
-    : { href: resource.fileUrl, target: "_blank", rel: "noopener noreferrer" };
+  // Every resource opens its own page, with a preview and a download button.
+  const Wrapper = Link;
+  const wrapperProps = { href: `/lesson?id=${resource.id}` };
 
   return (
     <Wrapper

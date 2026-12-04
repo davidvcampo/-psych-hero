@@ -4,7 +4,49 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getResource } from "@/lib/firestore";
-import { getResourceFiles, isImageFile } from "@/lib/constants";
+import { getResourceFiles, isImageFile, downloadUrl, previewUrl, isDriveFile } from "@/lib/constants";
+
+function DocumentRow({ file, startOpen }) {
+  const [open, setOpen] = useState(startOpen);
+  const preview = previewUrl(file);
+  const drive = isDriveFile(file);
+  const btn =
+    "rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs font-medium text-ink transition hover:border-ink";
+
+  return (
+    <li className="rounded-sm border border-ink/15 bg-parchment-50 p-4">
+      <p className="break-words font-body text-sm font-medium text-ink">{file.name}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {preview && (
+          <button type="button" onClick={() => setOpen((o) => !o)} className={`${btn} bg-gold border-ink/30`}>
+            {open ? "Hide preview" : "Preview"}
+          </button>
+        )}
+        {!drive && (
+          <a href={downloadUrl(file)} download className={btn}>
+            Download
+          </a>
+        )}
+        <a href={file.url} target="_blank" rel="noopener noreferrer" className={btn}>
+          {drive ? "Open in Google Drive" : "Open in new tab"}
+        </a>
+      </div>
+      {preview && open && (
+        <div className="mt-4">
+          <iframe
+            src={preview}
+            title={`Preview of ${file.name}`}
+            loading="lazy"
+            className="h-[70vh] min-h-[420px] w-full rounded-sm border border-ink/15 bg-white"
+          />
+          <p className="mt-2 font-body text-xs text-ink/65">
+            Preview not loading? Use Download or Open in new tab above.
+          </p>
+        </div>
+      )}
+    </li>
+  );
+}
 
 function LessonContent() {
   const id = useSearchParams().get("id");
@@ -67,23 +109,13 @@ function LessonContent() {
         {resource.subjectCode} &middot; {resource.subjectName} &middot; {resource.yearLevel} &middot; {resource.resourceType}
       </p>
       <p className="mt-1 font-body text-sm text-ink/45">
-        Filed by {resource.uploaderName}{posted ? ` on ${posted}` : ""} &middot; {files.length} files
+        Filed by {resource.uploaderName}{posted ? ` on ${posted}` : ""} &middot; {files.length} {files.length === 1 ? "file" : "files"}
       </p>
 
       {documents.length > 0 && (
-        <ul className="mt-8 space-y-2">
+        <ul className="mt-8 space-y-3">
           {documents.map((f, i) => (
-            <li key={`${f.url}-${i}`}>
-              <a
-                href={f.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-4 py-3 font-body text-sm text-ink hover:border-ink/50"
-              >
-                <span className="truncate">{f.name}</span>
-                <span className="shrink-0 text-ink/65">{f.type === "link" ? "Open in Google Drive" : "Open"}</span>
-              </a>
-            </li>
+            <DocumentRow key={`${f.url}-${i}`} file={f} startOpen={documents.length === 1 && images.length === 0} />
           ))}
         </ul>
       )}
@@ -102,7 +134,8 @@ function LessonContent() {
                 />
               </a>
               <figcaption className="mt-1 font-body text-xs text-ink/45">
-                {i + 1} of {images.length} &middot; {f.name}
+                {i + 1} of {images.length} &middot; {f.name} &middot;{" "}
+                <a href={downloadUrl(f)} download className="underline hover:text-ink">Download</a>
               </figcaption>
             </figure>
           ))}
