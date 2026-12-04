@@ -192,7 +192,7 @@ export default function UploadPage() {
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="font-body text-sm font-medium text-ink" htmlFor="subject">
               Subject

@@ -31,7 +31,7 @@ export default function HomePage() {
           className="pointer-events-none absolute left-1/2 top-1/2 h-[120vw] w-[120vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-[0.10] md:left-auto md:right-[-60px] md:translate-x-0 md:opacity-[0.14] lg:right-[2%]"
           style={{ backgroundImage: "url(/psyms-seal.webp)" }}
         />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
             <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(31,69,114,0.2)] border border-ink/30">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-14 w-14" /></span>
@@ -120,7 +120,7 @@ export default function HomePage() {
 
       {/* Rationale */}
       <section className="border-t border-ink/10 bg-parchment-50">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-20 md:grid-cols-3">
           <div>
             <h2 className="font-display text-2xl text-ink">Why this exists</h2>
           </div>
@@ -146,7 +146,7 @@ export default function HomePage() {
       <section className="border-y border-ink/15 bg-gold py-20 text-ink">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-2xl">How a submission gets shelved</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
             {steps.map((s) => (
               <div key={s.n}>
                 <span className="font-display text-3xl text-ink/70">{s.n}</span>
