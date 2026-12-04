@@ -31,7 +31,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="font-body text-sm font-medium text-ink/85 transition hover:text-ink"
+              className="nav-link font-body text-sm font-medium text-ink/85 transition hover:text-ink"
             >
               {l.label}
             </Link>
