@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { subscribeApprovedResources } from "@/lib/firestore";
 import { SUBJECTS, TRACKS } from "@/lib/constants";
-import Reveal from "@/components/Reveal";
 
 // Tab color per track, so the two big groups read apart at a glance.
 const TAB_STYLE = {
@@ -13,12 +12,11 @@ const TAB_STYLE = {
   other: "bg-gold-light text-ink",
 };
 
-function Folder({ subject, count, index = 0 }) {
+function Folder({ subject, count }) {
   return (
-    <Reveal delay={(index % 3) * 90}>
     <Link
       href={`/browse?subject=${encodeURIComponent(subject.code)}`}
-      className="lift group relative block pt-6"
+      className="group relative block pt-6"
     >
       <span
         className={`absolute left-0 top-0 rounded-t-md px-3 py-1 font-mono text-[11px] tracking-wide ${TAB_STYLE[subject.track]}`}
@@ -38,7 +36,6 @@ function Folder({ subject, count, index = 0 }) {
         </p>
       </div>
     </Link>
-    </Reveal>
   );
 }
 
@@ -66,10 +63,9 @@ export default function SubjectFolders() {
           <div key={t.id}>
             <h3 className="font-display text-lg text-ink">{t.title}</h3>
             <div className="mt-4 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {subjects.map((s, i) => (
+              {subjects.map((s) => (
                 <Folder
                   key={s.code}
-                  index={i}
                   subject={s}
                   count={counts === null ? null : counts[s.code] || 0}
                 />
