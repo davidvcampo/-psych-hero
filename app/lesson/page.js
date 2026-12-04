@@ -2,21 +2,27 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import PdfViewer from "@/components/PdfViewer";
 import { useSearchParams } from "next/navigation";
 import { getResource } from "@/lib/firestore";
 import { getResourceFiles, isImageFile, downloadUrl, previewUrl, isDriveFile } from "@/lib/constants";
 
-function DocumentRow({ file, startOpen }) {
+function isPdf(file) {
+  return /\.pdf($|\?)/i.test(file.name || "") || /\.pdf($|\?)/i.test(file.url || "");
+}
+
+function DocumentRow({ file, startOpen, label }) {
   const [open, setOpen] = useState(startOpen);
-  const preview = previewUrl(file);
+  const pdf = isPdf(file) && !isDriveFile(file);
+  const preview = pdf ? file.url : previewUrl(file);
   const drive = isDriveFile(file);
   const btn =
     "rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs font-medium text-ink transition hover:border-ink";
 
   return (
     <li className="rounded-sm border border-ink/15 bg-parchment-50 p-4">
-      <p className="break-words font-body text-sm font-medium text-ink">{file.name}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      {label && <p className="font-body text-sm font-medium text-ink">{label}</p>}
+      <div className={`${label ? "mt-3 " : ""}flex flex-wrap gap-2`}>
         {preview && (
           <button type="button" onClick={() => setOpen((o) => !o)} className={`${btn} bg-gold border-ink/30`}>
             {open ? "Hide preview" : "Preview"}
@@ -33,15 +39,16 @@ function DocumentRow({ file, startOpen }) {
       </div>
       {preview && open && (
         <div className="mt-4">
-          <iframe
-            src={preview}
-            title={`Preview of ${file.name}`}
-            loading="lazy"
-            className="h-[70vh] min-h-[420px] w-full rounded-sm border border-ink/15 bg-white"
-          />
-          <p className="mt-2 font-body text-xs text-ink/65">
-            Preview not loading? Use Download or Open in new tab above.
-          </p>
+          {pdf ? (
+            <PdfViewer url={preview} />
+          ) : (
+            <iframe
+              src={preview}
+              title="File preview"
+              loading="lazy"
+              className="h-[70vh] min-h-[420px] w-full rounded-sm border border-ink/15 bg-white"
+            />
+          )}
         </div>
       )}
     </li>
@@ -115,7 +122,7 @@ function LessonContent() {
       {documents.length > 0 && (
         <ul className="mt-8 space-y-3">
           {documents.map((f, i) => (
-            <DocumentRow key={`${f.url}-${i}`} file={f} startOpen={documents.length === 1 && images.length === 0} />
+            <DocumentRow key={`${f.url}-${i}`} file={f} label={documents.length > 1 ? `File ${i + 1}` : ""} startOpen={documents.length === 1 && images.length === 0} />
           ))}
         </ul>
       )}
@@ -134,7 +141,7 @@ function LessonContent() {
                 />
               </a>
               <figcaption className="mt-1 font-body text-xs text-ink/45">
-                {i + 1} of {images.length} &middot; {f.name} &middot;{" "}
+                {i + 1} of {images.length} &middot;{" "}
                 <a href={downloadUrl(f)} download className="underline hover:text-ink">Download</a>
               </figcaption>
             </figure>
