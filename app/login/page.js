@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { ensureUserProfile } from "@/lib/firestore";
+import { startGoogleSignIn, finishGoogleRedirect, googleErrorMessage } from "@/lib/googleAuth";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,29 +30,35 @@ export default function LoginPage() {
     }
   }
 
+  // Finishes a Google sign-in that came back from Google's page (phones)
+  useEffect(() => {
+    if (!auth) return;
+    finishGoogleRedirect(auth)
+      .then(async (user) => {
+        if (user) {
+          await ensureUserProfile(user);
+          router.push("/browse");
+        }
+      })
+      .catch((err) => {
+        const msg = googleErrorMessage(err, "sign in");
+        if (msg) setError(msg);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function handleGoogleSignIn() {
     setError("");
     setGoogleBusy(true);
     try {
-      const provider = new GoogleAuthProvider();
-      const result = await signInWithPopup(auth, provider);
-      await ensureUserProfile(result.user);
-      router.push("/browse");
-    } catch (err) {
-      const code = err?.code || "";
-      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-        // the person closed the Google window, nothing to report
-      } else if (code === "auth/popup-blocked") {
-        setError("Your browser blocked the Google window. Allow pop-ups for this site, then try again.");
-      } else if (code === "auth/unauthorized-domain") {
-        setError("Google sign in isn't enabled for this web address yet. Tell a PSYMS admin. (auth/unauthorized-domain)");
-      } else if (code === "auth/operation-not-allowed") {
-        setError("Google sign in is turned off for this site. Tell a PSYMS admin. (auth/operation-not-allowed)");
-      } else if (code === "auth/network-request-failed") {
-        setError("Network problem. Check your connection and try again.");
-      } else {
-        setError(`Couldn't sign in with Google. Try again, or use your email and password.${code ? ` (${code})` : ""}`);
+      const user = await startGoogleSignIn(auth);
+      if (user) {
+        await ensureUserProfile(user);
+        router.push("/browse");
       }
+    } catch (err) {
+      const msg = googleErrorMessage(err, "sign in");
+      if (msg) setError(msg);
     } finally {
       setGoogleBusy(false);
     }
