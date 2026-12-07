@@ -38,8 +38,19 @@ export default function LoginPage() {
       await ensureUserProfile(result.user);
       router.push("/browse");
     } catch (err) {
-      if (err?.code !== "auth/popup-closed-by-user") {
-        setError("Couldn't sign in with Google. Try again.");
+      const code = err?.code || "";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        // the person closed the Google window, nothing to report
+      } else if (code === "auth/popup-blocked") {
+        setError("Your browser blocked the Google window. Allow pop-ups for this site, then try again.");
+      } else if (code === "auth/unauthorized-domain") {
+        setError("Google sign in isn't enabled for this web address yet. Tell a PSYMS admin. (auth/unauthorized-domain)");
+      } else if (code === "auth/operation-not-allowed") {
+        setError("Google sign in is turned off for this site. Tell a PSYMS admin. (auth/operation-not-allowed)");
+      } else if (code === "auth/network-request-failed") {
+        setError("Network problem. Check your connection and try again.");
+      } else {
+        setError(`Couldn't sign in with Google. Try again, or use your email and password.${code ? ` (${code})` : ""}`);
       }
     } finally {
       setGoogleBusy(false);
