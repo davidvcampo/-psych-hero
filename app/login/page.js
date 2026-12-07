@@ -6,10 +6,12 @@ import Link from "next/link";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { ensureUserProfile } from "@/lib/firestore";
+import { useAuth } from "@/components/AuthProvider";
 import { startGoogleSignIn, finishGoogleRedirect, googleErrorMessage } from "@/lib/googleAuth";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,6 +31,11 @@ export default function LoginPage() {
       setBusy(false);
     }
   }
+
+  // Already signed in (for example right after coming back from Google): go to the library
+  useEffect(() => {
+    if (user) router.replace("/browse");
+  }, [user, router]);
 
   // Finishes a Google sign-in that came back from Google's page (phones)
   useEffect(() => {
