@@ -60,7 +60,19 @@ export default function PdfViewer({ data }) {
         canvas.width = Math.floor(viewport.width);
         canvas.height = Math.floor(viewport.height);
         canvas.style.aspectRatio = `${base.width} / ${base.height}`;
-        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        // If the page came out completely white, say so instead of leaving an empty box
+        try {
+          const probe = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let ink = 0;
+          for (let i = 0; i < probe.length; i += 64) {
+            if (probe[i] < 235 || probe[i + 1] < 235 || probe[i + 2] < 235) ink++;
+          }
+          if (ink === 0 && n === 1) setFailedPage((f) => f || n);
+        } catch (e) {
+          /* some browsers block reading the canvas back; the page is still shown */
+        }
       } catch (err) {
         setFailedPage((f) => f || n);
       }
