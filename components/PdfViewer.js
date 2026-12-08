@@ -4,73 +4,92 @@ import { useEffect, useRef, useState } from "react";
 
 // Draws a PDF page by page inside the site, so it works on phones too
 // (a plain PDF frame on iPhone only shows the first page).
-export default function PdfViewer({ data, onFail }) {
+export default function PdfViewer({ data }) {
   const boxRef = useRef(null);
+  const pdfRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [pages, setPages] = useState(0);
+  const [failedPage, setFailedPage] = useState(0);
 
+  // 1) open the document
   useEffect(() => {
     let cancelled = false;
-    let pdf = null;
-    let observer = null;
-
-    async function run() {
+    (async () => {
       try {
         const pdfjs = await import("pdfjs-dist/build/pdf");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
-        pdf = await pdfjs.getDocument({ data: data.slice(0) }).promise;
-        if (cancelled) return;
+        const pdf = await pdfjs.getDocument({ data: data.slice(0) }).promise;
+        if (cancelled) {
+          pdf.destroy();
+          return;
+        }
+        pdfRef.current = pdf;
         setPages(pdf.numPages);
         setStatus("ready");
-
-        // wait a tick so the page slots exist in the DOM
-        await new Promise((r) => requestAnimationFrame(r));
-        const box = boxRef.current;
-        if (!box || cancelled) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rendered = new Set();
-
-        const renderPage = async (n, canvas) => {
-          if (rendered.has(n)) return;
-          rendered.add(n);
-          const page = await pdf.getPage(n);
-          const base = page.getViewport({ scale: 1 });
-          const cssWidth = canvas.parentElement.clientWidth || 600;
-          const scale = (cssWidth / base.width) * dpr;
-          const viewport = page.getViewport({ scale });
-          canvas.width = Math.floor(viewport.width);
-          canvas.height = Math.floor(viewport.height);
-          canvas.style.aspectRatio = `${base.width} / ${base.height}`;
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-        };
-
-        observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                renderPage(Number(e.target.dataset.page), e.target.querySelector("canvas")).catch(() => {});
-                observer.unobserve(e.target);
-              }
-            });
-          },
-          { rootMargin: "600px 0px" }
-        );
-        box.querySelectorAll("[data-page]").forEach((el) => observer.observe(el));
       } catch (err) {
-        if (!cancelled) {
-          setStatus("error");
-          if (onFail) onFail(err);
-        }
+        if (!cancelled) setStatus("error");
       }
-    }
-
-    run();
+    })();
     return () => {
       cancelled = true;
-      if (observer) observer.disconnect();
-      if (pdf) pdf.destroy();
+      if (pdfRef.current) {
+        pdfRef.current.destroy();
+        pdfRef.current = null;
+      }
     };
-  }, [data, onFail]);
+  }, [data]);
+
+  // 2) once the page slots are on screen, draw each one as it comes into view
+  useEffect(() => {
+    if (status !== "ready" || !pdfRef.current || !boxRef.current) return;
+    const pdf = pdfRef.current;
+    const box = boxRef.current;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const started = new Set();
+    let observer = null;
+
+    const renderPage = async (n, canvas) => {
+      if (started.has(n)) return;
+      started.add(n);
+      try {
+        const page = await pdf.getPage(n);
+        const base = page.getViewport({ scale: 1 });
+        const cssWidth = canvas.parentElement.clientWidth || 360;
+        const scale = (cssWidth / base.width) * dpr;
+        const viewport = page.getViewport({ scale });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.aspectRatio = `${base.width} / ${base.height}`;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      } catch (err) {
+        setFailedPage((f) => f || n);
+      }
+    };
+
+    const slots = Array.from(box.querySelectorAll("[data-page]"));
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              renderPage(Number(e.target.dataset.page), e.target.querySelector("canvas"));
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: "800px 0px" }
+      );
+      slots.forEach((el) => observer.observe(el));
+    } else {
+      slots.forEach((el) => renderPage(Number(el.dataset.page), el.querySelector("canvas")));
+    }
+    // always draw the first page straight away
+    if (slots[0]) renderPage(1, slots[0].querySelector("canvas"));
+
+    return () => {
+      if (observer) observer.disconnect();
+    };
+  }, [status, pages]);
 
   if (status === "error") {
     return (
@@ -84,6 +103,11 @@ export default function PdfViewer({ data, onFail }) {
     <div ref={boxRef} className="space-y-3">
       {status === "loading" && (
         <p className="py-10 text-center font-body text-sm text-ink/65">Loading preview&hellip;</p>
+      )}
+      {failedPage > 0 && (
+        <p className="rounded-sm border border-dashed border-ink/25 px-4 py-3 text-center font-body text-xs text-ink/75">
+          Some pages couldn&rsquo;t be drawn on this device. Use Download or Open in new tab to read them.
+        </p>
       )}
       {status === "ready" &&
         Array.from({ length: pages }, (_, i) => (
