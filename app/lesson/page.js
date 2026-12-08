@@ -2,20 +2,16 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import PdfViewer from "@/components/PdfViewer";
+import FilePreview from "@/components/FilePreview";
 import { useSearchParams } from "next/navigation";
 import { getResource } from "@/lib/firestore";
 import { getResourceFiles, isImageFile, downloadUrl, previewUrl, isDriveFile } from "@/lib/constants";
 
-function isPdf(file) {
-  return /\.pdf($|\?)/i.test(file.name || "") || /\.pdf($|\?)/i.test(file.url || "");
-}
-
 function DocumentRow({ file, startOpen, label }) {
   const [open, setOpen] = useState(startOpen);
-  const pdf = isPdf(file) && !isDriveFile(file);
-  const preview = pdf ? file.url : previewUrl(file);
   const drive = isDriveFile(file);
+  // Drive files use Google's own preview; everything else is read and shown by the site itself
+  const preview = drive ? previewUrl(file) : file.url;
   const btn =
     "rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs font-medium text-ink transition hover:border-ink";
 
@@ -39,8 +35,8 @@ function DocumentRow({ file, startOpen, label }) {
       </div>
       {preview && open && (
         <div className="mt-4">
-          {pdf ? (
-            <PdfViewer url={preview} />
+          {!drive ? (
+            <FilePreview url={preview} />
           ) : (
             <iframe
               src={preview}

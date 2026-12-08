@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Draws a PDF page by page inside the site, so it works on phones too
 // (a plain PDF frame on iPhone only shows the first page).
-export default function PdfViewer({ url, onFail }) {
+export default function PdfViewer({ data, onFail }) {
   const boxRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [pages, setPages] = useState(0);
@@ -18,7 +18,7 @@ export default function PdfViewer({ url, onFail }) {
       try {
         const pdfjs = await import("pdfjs-dist/build/pdf");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
-        pdf = await pdfjs.getDocument({ url, withCredentials: false }).promise;
+        pdf = await pdfjs.getDocument({ data: data.slice(0) }).promise;
         if (cancelled) return;
         setPages(pdf.numPages);
         setStatus("ready");
@@ -70,7 +70,7 @@ export default function PdfViewer({ url, onFail }) {
       if (observer) observer.disconnect();
       if (pdf) pdf.destroy();
     };
-  }, [url, onFail]);
+  }, [data, onFail]);
 
   if (status === "error") {
     return (
