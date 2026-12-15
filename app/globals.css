@@ -34,3 +34,7 @@ body {
 .docx-view table { border-collapse: collapse; width: 100%; margin: 0.8em 0; display: block; overflow-x: auto; }
 .docx-view td, .docx-view th { border: 1px solid #C6D6E8; padding: 6px 8px; vertical-align: top; }
 .docx-view img { max-width: 100%; height: auto; }
+
+/* PowerPoint slides shown in the preview: keep each slide visibly separate */
+.pptx-view { background: #E6EEF6; padding: 10px; }
+.pptx-view .pptx-preview-wrapper > div { margin: 0 auto 12px; border: 1px solid #C6D6E8; box-shadow: 0 1px 4px rgba(31, 69, 114, 0.12); }
