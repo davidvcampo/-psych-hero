@@ -85,19 +85,13 @@ export default function UploadPage() {
     e.target.value = ""; // lets the same file be picked again later
     if (picked.length === 0) return;
 
-    const isSlides = (f) => /\.(pptx?|ppsx?)$/i.test(f.name);
-    const slides = picked.filter(isSlides);
-    const allowed = picked.filter((f) => !isSlides(f));
-    const tooBig = allowed.filter((f) => f.size > CLOUDINARY_MAX_FILE_BYTES);
-    const ok = allowed.filter((f) => f.size <= CLOUDINARY_MAX_FILE_BYTES);
+    const tooBig = picked.filter((f) => f.size > CLOUDINARY_MAX_FILE_BYTES);
+    const ok = picked.filter((f) => f.size <= CLOUDINARY_MAX_FILE_BYTES);
     const room = MAX_FILES_PER_LESSON - files.length;
 
     let message = "";
-    if (slides.length > 0) {
-      message = `Skipped ${slides.map((f) => f.name).join(", ")} — PowerPoint files can't be uploaded because of copyright.`;
-    }
     if (tooBig.length > 0) {
-      message = `${message} Skipped ${tooBig.map((f) => f.name).join(", ")} — keep each file under 10MB.`.trim();
+      message = `Skipped ${tooBig.map((f) => f.name).join(", ")} — keep each file under 10MB.`;
     }
     if (ok.length > room) {
       message = `${message} A lesson can hold up to ${MAX_FILES_PER_LESSON} files, so some were left out.`.trim();
@@ -185,8 +179,8 @@ export default function UploadPage() {
       <div role="note" className="mt-5 rounded-sm border border-ink/25 bg-gold/25 px-4 py-3 font-body text-sm text-ink">
         <p className="font-medium">Copyright reminder</p>
         <p className="mt-1">
-          Please don&rsquo;t upload PowerPoint files (PPT or PPTX) or copies of e-books, because
-          they are protected by copyright. Share your own notes, reviewers, and summaries instead.
+          Please don&rsquo;t upload copies of e-books, because they are protected by copyright.
+          Share your own notes, reviewers, and summaries instead.
         </p>
       </div>
 
@@ -291,7 +285,7 @@ export default function UploadPage() {
             className="mt-1 w-full rounded-sm border border-dashed border-ink/30 bg-parchment-50 px-3 py-4 font-body text-sm text-ink outline-none file:mr-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:font-body file:text-xs file:text-ink"
           />
           <p className="mt-1 font-body text-xs text-ink/45">
-            PDF, DOCX, or images, up to 10MB each (no PowerPoint files or e-book copies). Add up to {MAX_FILES_PER_LESSON} files and
+            PDF, DOCX, PPTX, or images, up to 10MB each (no e-book copies). Add up to {MAX_FILES_PER_LESSON} files and
             they&rsquo;ll be filed together as one lesson, in the order listed below.
           </p>
 
