@@ -54,6 +54,48 @@ function PptxView({ buf }) {
   return <div ref={boxRef} className="pptx-view max-h-[75vh] w-full overflow-auto rounded-sm border border-ink/15 bg-white" />;
 }
 
+// Two ways to look at a slideshow: Microsoft's own viewer (looks like the original,
+// needs the internet and a public file link) or the site's own quick view (works anywhere,
+// but colors and designs are only approximate).
+function PptxChoice({ url, buf }) {
+  const [mode, setMode] = useState("original");
+  const tab = (id) =>
+    `rounded-full border px-4 py-1.5 font-body text-xs font-medium transition ${
+      mode === id ? "border-ink/30 bg-gold text-ink" : "border-ink/25 text-ink hover:border-ink"
+    }`;
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setMode("original")} className={tab("original")}>
+          Original look
+        </button>
+        <button type="button" onClick={() => setMode("quick")} className={tab("quick")}>
+          Quick view
+        </button>
+      </div>
+      {mode === "original" ? (
+        <>
+          <iframe
+            src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
+            title="Slideshow preview"
+            className="h-[60vh] min-h-[360px] w-full rounded-sm border border-ink/15 bg-white"
+          />
+          <p className="mt-2 font-body text-xs text-ink/65">
+            Shows the slides with their real colors and design. If it stays blank, switch to Quick view or use Download.
+          </p>
+        </>
+      ) : (
+        <>
+          <PptxView buf={buf} />
+          <p className="mt-2 font-body text-xs text-ink/65">
+            Quick view is simpler, so colors and designs may differ from the original. Use Original look or Download for the real thing.
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 // Downloads the file, looks at its first bytes to see what it really is,
 // then shows it inside the page: PDFs page by page, Word (.docx) files as text, PowerPoint (.pptx) files as slides.
 export default function FilePreview({ url }) {
@@ -96,7 +138,7 @@ export default function FilePreview({ url }) {
     return <p className="py-10 text-center font-body text-sm text-ink/65">Loading preview&hellip;</p>;
   }
   if (state.status === "pdf") return <PdfViewer data={state.data} />;
-  if (state.status === "pptx") return <PptxView buf={state.buf} />;
+  if (state.status === "pptx") return <PptxChoice url={url} buf={state.buf} />;
   if (state.status === "docx") {
     return (
       <div
