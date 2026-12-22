@@ -2,12 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Shared pieces, so every page looks like the same site */
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 font-body text-sm font-semibold text-white transition hover:bg-ink-800 disabled:opacity-60; }
+  .btn-secondary { @apply inline-flex items-center justify-center rounded-full border border-ink/25 bg-white px-6 py-3 font-body text-sm font-semibold text-ink transition hover:border-ink disabled:opacity-60; }
+  .field { @apply w-full min-w-0 rounded-xl border border-ink/20 bg-white px-4 py-3 font-body text-base text-ink outline-none transition placeholder:text-ink/45 focus:border-ink focus:ring-4 focus:ring-gold/40; }
+  .panel { @apply rounded-2xl border border-ink/10 bg-white shadow-[0_1px_2px_rgba(31,69,114,0.06),0_12px_32px_-18px_rgba(31,69,114,0.35)]; }
+  .page-title { @apply font-display text-4xl font-semibold leading-tight tracking-tight text-ink; }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #DCE6F1;
+  background-color: #EFF4FA;
 }
 
 @media (prefers-reduced-motion: reduce) {

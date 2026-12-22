@@ -7,41 +7,23 @@ export default function ResourceCard({ resource }) {
   const posted = resource.createdAt?.toDate
     ? resource.createdAt.toDate().toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" })
     : "";
-
   const fileCount = getResourceFiles(resource).length;
-  const isLesson = fileCount > 1;
+
   // Every resource opens its own page, with a preview and a download button.
-  const Wrapper = Link;
-  const wrapperProps = { href: `/lesson?id=${resource.id}` };
-
   return (
-    <Wrapper
-      {...wrapperProps}
-      className="group relative block rounded-sm border border-ink/15 bg-parchment-50 p-5 shadow-[3px_3px_0_0_rgba(31,69,114,0.14)] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_rgba(31,69,114,0.22)]"
-    >
-      {/* punch hole, catalog-card signature */}
-      <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25 bg-parchment-100" />
-
-      <div className="flex items-start justify-between pl-4">
-        <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] tracking-wide text-ink border border-ink/30">
-          {resource.subjectCode}
-        </span>
-        <span className="font-mono text-[11px] text-ink/65">{resource.resourceType}</span>
+    <Link href={`/lesson?id=${resource.id}`} className="panel group flex flex-col overflow-hidden transition hover:border-ink/40">
+      <div className="flex items-center justify-between gap-3 bg-gold px-5 py-2.5">
+        <span className="font-mono text-xs font-medium text-ink">{resource.subjectCode}</span>
+        <span className="font-body text-xs font-semibold text-ink">{resource.resourceType}</span>
       </div>
-
-      <h3 className="mt-3 pl-4 font-display text-lg leading-snug text-ink">
-        {resource.title}
-      </h3>
-
-      <p className="mt-1 pl-4 font-body text-sm text-ink/85">{resource.subjectName}</p>
-
-      <div className="mt-4 flex items-center justify-between border-t border-dashed border-ink/20 pl-4 pt-3 font-body text-xs text-ink/65">
-        <span>
-          {resource.yearLevel}
-          {isLesson ? ` · ${fileCount} files` : ""}
-        </span>
-        <span>Filed by {resource.uploaderName}{posted ? ` · ${posted}` : ""}</span>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-display text-xl font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">{resource.title}</h3>
+        <p className="mt-1.5 font-body text-sm text-ink/85">{resource.subjectName}</p>
+        <div className="mt-auto pt-5 font-body text-xs leading-relaxed text-ink/65">
+          <p>{resource.yearLevel}{fileCount > 1 ? `, ${fileCount} files` : ""}</p>
+          <p>Filed by {resource.uploaderName}{posted ? ` on ${posted}` : ""}</p>
+        </div>
       </div>
-    </Wrapper>
+    </Link>
   );
 }

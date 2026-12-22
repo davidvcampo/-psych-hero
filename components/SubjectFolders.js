@@ -5,34 +5,25 @@ import { useEffect, useState } from "react";
 import { subscribeApprovedResources } from "@/lib/firestore";
 import { SUBJECTS, TRACKS } from "@/lib/constants";
 
-// Tab color per track, so the two big groups read apart at a glance.
-const TAB_STYLE = {
-  major: "bg-gold text-ink border border-ink/30",
-  ge: "bg-parchment-200 text-ink",
-  other: "bg-gold-light text-ink",
-};
-
+// A folder with files in it is powder blue with a sheet of paper peeking out;
+// an empty one stays pale. So the drawer shows at a glance where material is.
 function Folder({ subject, count }) {
+  const filled = count > 0;
+  const skin = filled
+    ? "bg-gold group-hover:bg-[#8AA9CB]"
+    : "bg-[#D9E5F2] group-hover:bg-gold-light";
   return (
-    <Link
-      href={`/browse?subject=${encodeURIComponent(subject.code)}`}
-      className="group relative block pt-6"
-    >
-      <span
-        className={`absolute left-0 top-0 rounded-t-md px-3 py-1 font-mono text-[11px] tracking-wide ${TAB_STYLE[subject.track]}`}
-      >
+    <Link href={`/browse?subject=${encodeURIComponent(subject.code)}`} className="group relative flex flex-col pt-7">
+      {filled && (
+        <span aria-hidden="true" className="absolute right-4 top-3 h-8 w-3/5 rounded-t-md border border-ink/10 bg-white transition-transform group-hover:-translate-y-1.5" />
+      )}
+      <span className={`absolute left-0 top-0 h-7 rounded-t-xl px-3 pt-1.5 font-mono text-[11px] font-medium text-ink transition-colors ${skin}`}>
         {subject.code}
       </span>
-      <div className="flex min-h-[116px] flex-col justify-between rounded-sm rounded-tl-none border border-ink/20 bg-parchment-100 p-4 shadow-[3px_3px_0_0_rgba(31,69,114,0.14)] transition group-hover:border-ink/60 group-hover:bg-parchment-50">
-        <p className="line-clamp-3 font-display text-base leading-snug text-ink">
-          {subject.name}
-        </p>
-        <p className="mt-3 font-body text-xs text-ink/55">
-          {count === null
-            ? " "
-            : count === 0
-            ? "No files yet"
-            : `${count} ${count === 1 ? "file" : "files"}`}
+      <div className={`relative flex min-h-[124px] flex-1 flex-col justify-between gap-3 rounded-2xl rounded-tl-none p-4 shadow-[0_10px_20px_-14px_rgba(31,69,114,0.55)] transition-colors ${skin}`}>
+        <p className="font-display text-[15px] font-semibold leading-snug text-ink sm:text-lg">{subject.name}</p>
+        <p className="font-body text-xs font-medium text-ink/85">
+          {count === null ? "\u00a0" : count === 0 ? "No files yet" : `${count} ${count === 1 ? "file" : "files"}`}
         </p>
       </div>
     </Link>
@@ -61,8 +52,8 @@ export default function SubjectFolders() {
         if (subjects.length === 0) return null;
         return (
           <div key={t.id}>
-            <h3 className="font-display text-lg text-ink">{t.title}</h3>
-            <div className="mt-4 grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <h3 className="font-display text-xl font-semibold text-ink">{t.title}</h3>
+            <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-6 md:grid-cols-3 lg:grid-cols-4">
               {subjects.map((s) => (
                 <Folder
                   key={s.code}

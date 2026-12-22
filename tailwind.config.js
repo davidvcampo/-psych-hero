@@ -13,9 +13,9 @@ module.exports = {
           900: "#183A63",
         },
         parchment: {
-          DEFAULT: "#DCE6F1",
-          50: "#EBF1F8",
-          100: "#DCE6F1",
+          DEFAULT: "#EFF4FA",
+          50: "#FCFDFF",
+          100: "#E7EEF7",
           200: "#C6D6E8",
         },
         gold: {
