@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import EmbedHome from "@/components/EmbedHome";
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${sourceSerif.variable} ${publicSans.variable} ${plexMono.variable}`}>
       <body className="flex min-h-screen flex-col font-body text-charcoal">
         <AuthProvider>
+          <EmbedHome />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
