@@ -7,32 +7,27 @@ import { SUBJECTS, TRACKS } from "@/lib/constants";
 
 // Tab color per track, so the two big groups read apart at a glance.
 const TAB_STYLE = {
-  major: "bg-gold text-ink border border-ink/30",
-  ge: "bg-parchment-200 text-ink",
-  other: "bg-gold-light text-ink",
+  major: "bg-gold",
+  ge: "bg-gold-light",
+  other: "bg-parchment-200",
 };
 
 function Folder({ subject, count }) {
   return (
-    <Link
-      href={`/browse?subject=${encodeURIComponent(subject.code)}`}
-      className="group relative block pt-6"
-    >
-      <span
-        className={`absolute left-0 top-0 rounded-t-md px-3 py-1 font-mono text-[11px] tracking-wide ${TAB_STYLE[subject.track]}`}
-      >
+    <Link href={`/browse?subject=${encodeURIComponent(subject.code)}`} className="group relative flex flex-col pt-7">
+      <span className={`absolute left-0 top-0 h-[29px] rounded-t-lg border border-b-0 border-ink/40 px-3 pt-1.5 font-mono text-[11px] font-medium text-ink ${TAB_STYLE[subject.track]}`}>
         {subject.code}
       </span>
-      <div className="flex min-h-[116px] flex-col justify-between rounded-sm rounded-tl-none border border-ink/20 bg-parchment-100 p-4 shadow-[3px_3px_0_0_rgba(31,69,114,0.14)] transition group-hover:border-ink/60 group-hover:bg-parchment-50">
-        <p className="line-clamp-3 font-display text-base leading-snug text-ink">
-          {subject.name}
-        </p>
-        <p className="mt-3 font-body text-xs text-ink/55">
-          {count === null
-            ? " "
-            : count === 0
-            ? "No files yet"
-            : `${count} ${count === 1 ? "file" : "files"}`}
+      <div className="panel flex min-h-[120px] flex-1 flex-col justify-between gap-3 rounded-tl-none !border-ink/40 p-4 transition group-hover:-translate-y-0.5 group-hover:!border-ink">
+        <p className="font-display text-[15px] font-semibold leading-snug text-ink sm:text-lg">{subject.name}</p>
+        <p className="font-body text-xs">
+          {count === null ? (
+            "\u00a0"
+          ) : count === 0 ? (
+            <span className="text-ink/60">No files yet</span>
+          ) : (
+            <span className="inline-block rounded-full bg-ink px-2.5 py-1 font-semibold text-white">{count} {count === 1 ? "file" : "files"}</span>
+          )}
         </p>
       </div>
     </Link>
@@ -61,8 +56,8 @@ export default function SubjectFolders() {
         if (subjects.length === 0) return null;
         return (
           <div key={t.id}>
-            <h3 className="font-display text-lg text-ink">{t.title}</h3>
-            <div className="mt-4 grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <h3 className="font-display text-xl font-semibold text-ink">{t.title}</h3>
+            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-5 lg:grid-cols-3">
               {subjects.map((s) => (
                 <Folder
                   key={s.code}

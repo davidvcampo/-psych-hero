@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <div className="flex items-center gap-3 font-display text-lg">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="PSYMS logo" width={48} height={48} className="h-11 w-11" /></span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="PSYMS logo" width={48} height={48} className="h-11 w-11 brightness-0 invert" /></span>
               <span>Psych Hero</span>
             </div>
             <p className="mt-2 max-w-sm font-body text-sm text-ink/85">

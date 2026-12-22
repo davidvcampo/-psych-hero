@@ -13,14 +13,14 @@ function DocumentRow({ file, startOpen, label }) {
   // Drive files use Google's own preview; everything else is read and shown by the site itself
   const preview = drive ? previewUrl(file) : file.url;
   const btn =
-    "rounded-full border border-ink/25 px-4 py-1.5 font-body text-xs font-medium text-ink transition hover:border-ink";
+    "rounded-full border border-ink/25 px-4 py-2 font-body text-sm font-semibold text-ink transition hover:border-ink";
 
   return (
-    <li className="rounded-sm border border-ink/15 bg-parchment-50 p-4">
+    <li className="panel p-4">
       {label && <p className="font-body text-sm font-medium text-ink">{label}</p>}
       <div className={`${label ? "mt-3 " : ""}flex flex-wrap gap-2`}>
         {preview && (
-          <button type="button" onClick={() => setOpen((o) => !o)} className={`${btn} bg-gold border-ink/30`}>
+          <button type="button" onClick={() => setOpen((o) => !o)} className={`${btn} !border-ink bg-ink !text-white`}>
             {open ? "Hide preview" : "Preview"}
           </button>
         )}
@@ -78,7 +78,7 @@ function LessonContent() {
         <p className="mt-3 font-body text-ink/85">
           It may still be waiting for moderation, or the link is wrong.
         </p>
-        <Link href="/#folders" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
+        <Link href="/#folders" className="mt-6 inline-block btn-primary">
           Back to the subject folders
         </Link>
       </div>
@@ -107,11 +107,11 @@ function LessonContent() {
         </p>
       )}
 
-      <h1 className="mt-3 font-display text-3xl text-ink">{resource.title}</h1>
+      <h1 className="page-title mt-4">{resource.title}</h1>
       <p className="mt-2 font-body text-ink/85">
         {resource.subjectCode} &middot; {resource.subjectName} &middot; {resource.yearLevel} &middot; {resource.resourceType}
       </p>
-      <p className="mt-1 font-body text-sm text-ink/45">
+      <p className="mt-1 font-body text-sm text-ink/65">
         Filed by {resource.uploaderName}{posted ? ` on ${posted}` : ""} &middot; {files.length} {files.length === 1 ? "file" : "files"}
       </p>
 
@@ -136,7 +136,7 @@ function LessonContent() {
                   className="w-full rounded-sm border border-ink/15 bg-parchment-50"
                 />
               </a>
-              <figcaption className="mt-1 font-body text-xs text-ink/45">
+              <figcaption className="mt-1 font-body text-xs text-ink/65">
                 {i + 1} of {images.length} &middot;{" "}
                 <a href={downloadUrl(f)} download className="underline hover:text-ink">Download</a>
               </figcaption>

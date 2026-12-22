@@ -21,10 +21,9 @@ export default function SpotlightPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-14">
-      <span className="font-mono text-xs text-gold-dark">PSYCOOLOGY: ENGAGE SPOTLIGHT</span>
-      <h1 className="mt-2 font-display text-3xl text-ink">Contributor spotlight</h1>
+      <h1 className="page-title">Contributor spotlight</h1>
       <p className="mt-2 font-body text-ink/85">
-        Every approved filing counts toward this list. These are the members
+        The psyCOOLogy: EngAGE Spotlight. Every approved filing counts toward this list. These are the members
         keeping the shelf stocked.
       </p>
 
@@ -45,17 +44,15 @@ export default function SpotlightPage() {
             {contributors.map((c, i) => (
               <li
                 key={c.id}
-                className="flex items-center justify-between rounded-sm border border-ink/15 bg-parchment-50 px-5 py-4"
+                className={`flex items-center justify-between gap-3 rounded-lg px-5 ${
+                  i === 0 ? "bg-ink py-6 text-white" : i < 3 ? "bg-gold py-5 text-ink" : "panel py-4 text-ink"
+                }`}
               >
-                <div className="flex items-center gap-4">
-                  <span className="font-display text-xl text-gold-dark">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-body font-medium text-ink">{c.name}</span>
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="w-8 shrink-0 font-display text-2xl font-semibold">{i + 1}</span>
+                  <span className={`break-words ${i === 0 ? "font-display text-xl font-semibold" : "font-body font-semibold"}`}>{c.name}</span>
                 </div>
-                <span className="font-mono text-xs text-ink/65">
-                  {c.approvedUploads} filed
-                </span>
+                <span className="shrink-0 font-body text-sm font-semibold">{c.approvedUploads} filed</span>
               </li>
             ))}
           </ol>

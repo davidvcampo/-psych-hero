@@ -49,7 +49,7 @@ export default function AdminPage() {
           <code className="rounded bg-parchment-100 px-1.5 py-0.5 font-mono text-xs">moderator</code> in
           Firestore.
         </p>
-        <Link href="/browse" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
+        <Link href="/browse" className="mt-6 inline-block btn-primary">
           Back to catalog
         </Link>
       </div>
@@ -102,8 +102,7 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-14">
-      <span className="font-mono text-xs text-gold-dark">MODERATION QUEUE</span>
-      <h1 className="mt-2 font-display text-3xl text-ink">Pending submissions</h1>
+      <h1 className="page-title">Pending submissions</h1>
       <p className="mt-2 font-body text-ink/85">
         {pending.length} waiting for review.
       </p>
@@ -116,7 +115,7 @@ export default function AdminPage() {
         )}
 
         {pending.map((r) => (
-          <div key={r.id} className="rounded-sm border border-ink/15 bg-parchment-50 p-5">
+          <div key={r.id} className="panel p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
@@ -143,14 +142,14 @@ export default function AdminPage() {
               <button
                 onClick={() => handleApprove(r)}
                 disabled={busyId === r.id}
-                className="rounded-full bg-gold px-5 py-2 font-body text-xs font-medium text-ink disabled:opacity-60 border border-ink/30"
+                className="rounded-full bg-ink px-6 py-2.5 font-body text-sm font-semibold text-white disabled:opacity-60"
               >
                 Approve
               </button>
               <button
                 onClick={() => handleReject(r)}
                 disabled={busyId === r.id}
-                className="rounded-full border border-ink/25 px-5 py-2 font-body text-xs font-medium text-ink disabled:opacity-60"
+                className="rounded-full border border-ink/25 px-6 py-2.5 font-body text-sm font-semibold text-ink disabled:opacity-60"
               >
                 Reject
               </button>
@@ -168,7 +167,7 @@ export default function AdminPage() {
         value={publishedSearch}
         onChange={(e) => setPublishedSearch(e.target.value)}
         placeholder="Search published files by title, subject, or name…"
-        className="mt-4 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink"
+        className="field mt-4"
       />
 
       <div className="mt-6 space-y-3">
@@ -180,14 +179,14 @@ export default function AdminPage() {
         {publishedShown.map((r) => (
           <div
             key={r.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-5 py-4"
+            className="flex flex-wrap items-center justify-between gap-3 panel px-5 py-4"
           >
             <div className="min-w-0">
               <span className="rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
                 {r.subjectCode}
               </span>
               <p className="mt-2 truncate font-display text-base text-ink">{r.title}</p>
-              <p className="font-body text-xs text-ink/55">
+              <p className="font-body text-xs text-ink/65">
                 {r.resourceType} &middot; {r.yearLevel} &middot; filed by {r.uploaderName}
                 {getResourceFiles(r).length > 1 ? ` · ${getResourceFiles(r).length} files` : ""}
               </p>
@@ -219,14 +218,14 @@ export default function AdminPage() {
         {removed.map((r) => (
           <div
             key={r.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-ink/15 bg-parchment-50 px-5 py-4"
+            className="flex flex-wrap items-center justify-between gap-3 panel px-5 py-4"
           >
             <div className="min-w-0">
               <span className="rounded-sm bg-ink/60 px-2 py-0.5 font-mono text-[11px] text-parchment-100">
                 {r.subjectCode}
               </span>
               <p className="mt-2 truncate font-display text-base text-ink">{r.title}</p>
-              <p className="font-body text-xs text-ink/55">
+              <p className="font-body text-xs text-ink/65">
                 {r.resourceType} &middot; {r.yearLevel} &middot; filed by {r.uploaderName}
               </p>
             </div>

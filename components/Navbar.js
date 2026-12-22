@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 
 const navLinks = [
@@ -15,23 +16,25 @@ const navLinks = [
 export default function Navbar() {
   const { user, profile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/20 bg-gold text-ink">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link href="/" className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 border-b border-ink/15 bg-gold text-ink">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="PSYMS logo" width={44} height={44} priority className="h-10 w-10" /></span>
-          <span className="font-display text-xl tracking-tight text-ink">
+          <span className="whitespace-nowrap font-display text-xl font-semibold tracking-tight text-ink">
             Psych Hero
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="font-body text-sm font-medium text-ink/85 transition hover:text-ink"
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={`rounded-full px-4 py-2 font-body text-sm font-semibold transition ${pathname === l.href ? "bg-white/60 text-ink" : "text-ink hover:bg-white/35"}`}
             >
               {l.label}
             </Link>
@@ -39,22 +42,22 @@ export default function Navbar() {
           {profile?.role === "moderator" && (
             <Link
               href="/admin"
-              className="font-body text-sm font-bold text-ink transition hover:text-ink-800"
+              className={`rounded-full px-4 py-2 font-body text-sm font-semibold text-ink transition ${pathname === "/admin" ? "bg-white/60" : "hover:bg-white/35"}`}
             >
               Moderation
             </Link>
           )}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {user ? (
             <>
-              <span className="font-mono text-xs text-ink/80">
+              <span className="max-w-[11rem] truncate font-body text-sm text-ink">
                 {profile?.name || user.email}
               </span>
               <button
                 onClick={signOut}
-                className="rounded-full border border-ink/40 px-4 py-1.5 font-body text-sm text-ink transition hover:bg-ink hover:text-parchment-100"
+                className="whitespace-nowrap rounded-full border border-ink/40 px-4 py-1.5 font-body text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
               >
                 Log out
               </button>
@@ -69,25 +72,26 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full bg-ink px-4 py-1.5 font-body text-sm font-medium text-parchment-100 transition hover:bg-ink-800"
+                className="whitespace-nowrap rounded-full bg-ink px-4 py-2 font-body text-sm font-semibold text-white transition hover:bg-ink-800"
               >
-                Join PsychHero
+                Join Psych Hero
               </Link>
             </>
           )}
         </div>
 
         <button
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/40 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/40 lg:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           <span className="font-body text-ink">{open ? "×" : "≡"}</span>
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-ink/20 bg-gold px-5 py-4 md:hidden">
+        <div className="border-t border-ink/20 bg-gold px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-4">
             {navLinks.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-body text-ink">

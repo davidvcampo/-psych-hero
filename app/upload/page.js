@@ -39,7 +39,7 @@ export default function UploadPage() {
         </p>
         <Link
           href="/login"
-          className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30"
+          className="mt-6 inline-block btn-primary"
         >
           Log in
         </Link>
@@ -146,7 +146,7 @@ export default function UploadPage() {
           approved.
         </p>
         <div className="mt-6 flex justify-center gap-4">
-          <Link href="/browse" className="rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink border border-ink/30">
+          <Link href="/browse" className="btn-primary">
             Go to catalog
           </Link>
           <button
@@ -169,14 +169,13 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-14">
-      <span className="font-mono text-xs text-ink/65">CONTRIBUTE</span>
-      <h1 className="mt-2 font-display text-3xl text-ink">File a resource</h1>
+      <h1 className="page-title">File a resource</h1>
       <p className="mt-2 font-body text-ink/85">
         Notes, reviewers, modules, syllabi, or practice sets — tag it right
         and the next batch will find it.
       </p>
 
-      <div role="note" className="mt-5 rounded-sm border border-ink/25 bg-gold/25 px-4 py-3 font-body text-sm text-ink">
+      <div role="note" className="mt-5 rounded-xl border border-ink/20 bg-gold/30 px-4 py-3 font-body text-sm text-ink">
         <p className="font-medium">Copyright reminder</p>
         <p className="mt-1">
           Please don&rsquo;t upload copies of e-books, because they are protected by copyright.
@@ -184,7 +183,7 @@ export default function UploadPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} className="panel mt-6 space-y-5 p-5 sm:p-7">
         <div>
           <label className="font-body text-sm font-medium text-ink" htmlFor="title">
             Title
@@ -196,7 +195,7 @@ export default function UploadPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Abnormal Psych Midterm Reviewer"
-            className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+            className="field mt-1"
           />
         </div>
 
@@ -209,7 +208,7 @@ export default function UploadPage() {
               id="subject"
               value={subjectCode}
               onChange={(e) => setSubjectCode(e.target.value)}
-              className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+              className="field mt-1"
             >
               {TRACKS.map((t) => (
                 <optgroup key={t.id} label={t.title}>
@@ -230,7 +229,7 @@ export default function UploadPage() {
               id="yearLevel"
               value={yearLevel}
               onChange={(e) => setYearLevel(e.target.value)}
-              className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+              className="field mt-1"
             >
               {YEAR_LEVELS.map((y) => (
                 <option key={y} value={y}>
@@ -249,7 +248,7 @@ export default function UploadPage() {
             id="resourceType"
             value={resourceType}
             onChange={(e) => setResourceType(e.target.value)}
-            className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+            className="field mt-1"
           >
             {RESOURCE_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -269,7 +268,7 @@ export default function UploadPage() {
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
             placeholder="Anything the reviewer should know — source, semester, coverage…"
-            className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+            className="field mt-1"
           />
         </div>
 
@@ -282,9 +281,9 @@ export default function UploadPage() {
             type="file"
             multiple
             onChange={addFiles}
-            className="mt-1 w-full rounded-sm border border-dashed border-ink/30 bg-parchment-50 px-3 py-4 font-body text-sm text-ink outline-none file:mr-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:font-body file:text-xs file:text-ink"
+            className="mt-1 w-full rounded-xl border-2 border-dashed border-ink/30 bg-parchment-100 px-3 py-4 font-body text-sm text-ink outline-none file:mr-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:font-body file:text-xs file:text-ink"
           />
-          <p className="mt-1 font-body text-xs text-ink/45">
+          <p className="mt-1 font-body text-xs text-ink/65">
             PDF, DOCX, PPTX, or images, up to 10MB each (no e-book copies). Add up to {MAX_FILES_PER_LESSON} files and
             they&rsquo;ll be filed together as one lesson, in the order listed below.
           </p>
@@ -351,7 +350,7 @@ export default function UploadPage() {
                 }
               }}
               placeholder="https://drive.google.com/file/d/…"
-              className="min-w-0 flex-1 rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink"
+              className="field flex-1"
             />
             <button
               type="button"
@@ -362,7 +361,7 @@ export default function UploadPage() {
               Add link
             </button>
           </div>
-          <p className="mt-1 font-body text-xs text-ink/45">
+          <p className="mt-1 font-body text-xs text-ink/65">
             In Drive, open the file, tap Share, and set General access to &ldquo;Anyone with the
             link&rdquo; so other students can open it. Only share materials you&rsquo;re allowed to share.
           </p>
@@ -397,7 +396,7 @@ export default function UploadPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light disabled:opacity-60 border border-ink/30"
+          className="btn-primary w-full"
         >
           {busy ? progress || "Filing…" : "File this resource"}
         </button>

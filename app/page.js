@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import SubjectFolders from "@/components/SubjectFolders";
+import CardStack from "@/components/CardStack";
 
 const steps = [
   {
@@ -28,75 +29,40 @@ export default function HomePage() {
         {/* PSYMS seal watermark: centered behind the text on phones, set to the right on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[120vw] w-[120vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-[0.10] md:left-auto md:right-[-60px] md:translate-x-0 md:opacity-[0.14] lg:right-[2%]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[120vw] w-[120vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-[0.11] md:left-auto md:right-[-60px] md:translate-x-0 md:opacity-[0.14] lg:right-[2%]"
           style={{ backgroundImage: "url(/psyms-seal.webp)" }}
         />
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-12 md:grid-cols-2 md:items-center md:py-14">
           <div>
-            <div className="mb-6 inline-flex items-center gap-4 rounded-2xl bg-gold px-4 py-3 shadow-[4px_4px_0_0_rgba(31,69,114,0.2)] border border-ink/30">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-14 w-14" /></span>
-              <span className="font-display text-lg leading-tight text-ink">
+            <div className="panel mb-5 inline-flex items-center gap-4 !rounded-2xl px-4 py-3">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink"><Image src="/psyms-logo.png" alt="Psychology Majors' Society logo" width={64} height={64} priority className="h-14 w-14 brightness-0 invert" /></span>
+              <span className="font-display text-lg font-semibold leading-tight text-ink">
                 Psychology Majors&rsquo; Society
-                <span className="block font-mono text-[11px] tracking-wide text-ink/80">MSU-GSC</span>
+                <span className="mt-0.5 block font-body text-xs font-medium text-ink/75">MSU-GSC</span>
               </span>
             </div>
             <br />
-            <span className="inline-block rounded-sm border border-ink/20 bg-parchment-100 px-3 py-1 font-mono text-xs tracking-wide text-ink/85">
-              PSYMS · COMMITTEE ON ACADEMIC MATTERS
+            <span className="inline-block rounded-md bg-gold px-3 py-1.5 font-body text-xs font-semibold text-ink-900">
+              PSYMS Committee on Academic Matters
             </span>
-            <h1 className="mt-6 font-display text-4xl leading-[1.1] text-ink sm:text-5xl">
+            <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               A shelf of notes and reviewers, catalogued by course.
             </h1>
-            <p className="mt-5 max-w-md font-body text-ink/85">
+            <p className="mt-5 max-w-md font-body leading-relaxed text-ink-900">
               Psych Hero is where PsyMS keeps the reviewers, modules, and
               notes that used to live scattered across group chats and hard
-              drives — organized by subject code, filed by students, and
+              drives, organized by subject code, filed by students, and
               open to every year level.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#folders"
-                className="rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light border border-ink/30"
-              >
-                Open a subject folder
-              </a>
-              <Link
-                href="/browse"
-                className="rounded-full border border-ink/25 px-6 py-3 font-body text-sm font-medium text-ink transition hover:border-ink"
-              >
-                Search the catalog
-              </Link>
-              <Link
-                href="/upload"
-                className="rounded-full border border-ink/25 px-6 py-3 font-body text-sm font-medium text-ink transition hover:border-ink"
-              >
-                File a resource
-              </Link>
+            <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+              <a href="#folders" className="btn-primary col-span-2 py-3.5 text-base">Open a subject folder</a>
+              <Link href="/browse" className="btn-secondary !px-3">Search the catalog</Link>
+              <Link href="/upload" className="btn-secondary !px-3">File a resource</Link>
             </div>
           </div>
 
-          {/* Signature visual: a fanned stack of catalog cards */}
-          <div className="relative mx-auto h-72 w-full max-w-sm">
-            {[
-              { code: "PSY 105", label: "Abnormal Psych Reviewer", rot: "-rotate-6", z: "z-10", y: "translate-y-6" },
-              { code: "PSY 101", label: "Stats Formula Sheet", rot: "rotate-2", z: "z-20", y: "translate-y-2" },
-              { code: "GEC 101", label: "Understanding the Self Notes", rot: "-rotate-1", z: "z-30", y: "translate-y-0" },
-            ].map((c) => (
-              <div
-                key={c.code}
-                className={`absolute inset-x-6 top-4 ${c.rot} ${c.z} ${c.y} rounded-sm border border-ink/15 bg-parchment-100 p-5 shadow-[4px_4px_0_0_rgba(31,69,114,0.18)]`}
-              >
-                <span className="absolute left-3 top-3 h-2.5 w-2.5 rounded-full border border-ink/25" />
-                <span className="ml-3 rounded-sm bg-gold px-2 py-0.5 font-mono text-[11px] text-ink border border-ink/30">
-                  {c.code}
-                </span>
-                <p className="ml-3 mt-4 font-display text-base text-ink">{c.label}</p>
-                <div className="ml-3 mt-6 border-t border-dashed border-ink/20 pt-2 font-mono text-[10px] text-ink/65">
-                  FILED &middot; PSYMS LIBRARY
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Signature visual: a fanned stack of catalog cards, showing the newest files */}
+          <CardStack />
         </div>
       </section>
 
@@ -104,7 +70,7 @@ export default function HomePage() {
       <section id="folders" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl text-ink">Browse by subject</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">Browse by subject</h2>
             <p className="mt-2 max-w-lg font-body text-ink/85">
               Open a folder to see everything filed under that subject.
             </p>
@@ -122,7 +88,7 @@ export default function HomePage() {
       <section className="border-t border-ink/10 bg-parchment-50">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-20 md:grid-cols-3">
           <div>
-            <h2 className="font-display text-2xl text-ink">Why this exists</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">Why this exists</h2>
           </div>
           <div className="md:col-span-2 space-y-4 font-body text-ink/85">
             <p>
@@ -145,12 +111,12 @@ export default function HomePage() {
       {/* How it works — a real sequence, so numbers are earned */}
       <section className="border-y border-ink/15 bg-gold py-20 text-ink">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-2xl">How a submission gets shelved</h2>
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
+          <h2 className="font-display text-3xl font-bold tracking-tight">How a submission gets shelved</h2>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n}>
-                <span className="font-display text-3xl text-ink/70">{s.n}</span>
-                <h3 className="mt-3 font-display text-lg">{s.title}</h3>
+              <div key={s.n} className="rounded-lg border border-ink/40 bg-white p-5 shadow-[4px_4px_0_0_rgba(31,69,114,0.35)]">
+                <span className="font-display text-3xl font-bold text-ink">{s.n}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 font-body text-sm text-ink/85">{s.body}</p>
               </div>
             ))}
@@ -159,9 +125,9 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-24">
-        <div className="rounded-sm border border-ink/15 bg-parchment-100 p-10 text-center">
-          <h2 className="font-display text-2xl text-ink">
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="panel px-6 py-10 text-center">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
             Have a reviewer sitting in your files?
           </h2>
           <p className="mx-auto mt-3 max-w-md font-body text-ink/85">
@@ -169,7 +135,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/upload"
-            className="mt-6 inline-block rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light border border-ink/30"
+            className="btn-primary mt-6"
           >
             File a resource
           </Link>

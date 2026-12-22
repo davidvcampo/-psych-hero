@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { ensureUserProfile } from "@/lib/firestore";
@@ -74,10 +75,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-5 py-16">
-      <span className="font-mono text-xs text-ink/65">WELCOME BACK</span>
-      <h1 className="mt-2 font-display text-3xl text-ink">Log in to Psych Hero</h1>
-      <p className="mt-2 font-body text-sm text-ink/85">
+    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-10">
+    <div className="panel px-6 py-8 sm:px-8">
+      <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-ink">
+        <Image src="/psyms-logo.png" alt="" width={72} height={72} className="h-[72px] w-[72px] brightness-0 invert" />
+      </span>
+      <h1 className="mt-4 text-center font-display text-3xl font-semibold tracking-tight text-ink">Log in to Psych Hero</h1>
+      <p className="mt-2 text-center font-body text-sm text-ink/85">
         Use the account you registered with PsyMS.
       </p>
 
@@ -100,7 +104,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+            className="field mt-1"
             placeholder="you@msugensan.edu.ph"
           />
         </div>
@@ -114,7 +118,7 @@ export default function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-ink outline-none focus:border-ink"
+            className="field mt-1"
             placeholder="••••••••"
           />
         </div>
@@ -126,18 +130,19 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-gold px-6 py-3 font-body text-sm font-medium text-ink transition hover:bg-gold-light disabled:opacity-60 border border-ink/30"
+          className="btn-primary w-full"
         >
           {busy ? "Logging in…" : "Log in"}
         </button>
       </form>
 
-      <p className="mt-6 font-body text-sm text-ink/85">
+      <p className="mt-6 text-center font-body text-sm text-ink/85">
         New here?{" "}
         <Link href="/signup" className="font-medium text-ink underline">
           Create an account
         </Link>
       </p>
+    </div>
     </div>
   );
 }

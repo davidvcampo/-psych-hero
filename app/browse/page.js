@@ -10,10 +10,11 @@ import ResourceCard from "@/components/ResourceCard";
 function BrowseContent() {
   const searchParams = useSearchParams();
   const subjectParam = searchParams.get("subject") || "all";
+  const searchParam = searchParams.get("q") || "";
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(searchParam);
   const [subject, setSubject] = useState(subjectParam);
   const [yearLevel, setYearLevel] = useState("all");
   const [resourceType, setResourceType] = useState("all");
@@ -22,6 +23,10 @@ function BrowseContent() {
   useEffect(() => {
     setSubject(subjectParam);
   }, [subjectParam]);
+
+  useEffect(() => {
+    setSearch(searchParam);
+  }, [searchParam]);
 
   useEffect(() => {
     const unsub = subscribeApprovedResources((docs) => {
@@ -50,11 +55,11 @@ function BrowseContent() {
   const selected = SUBJECTS.find((s) => s.code === subject);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <Link href="/#folders" className="font-body text-sm text-ink/85 hover:text-ink">
+    <div className="mx-auto max-w-6xl px-5 py-10">
+      <Link href="/#folders" className="font-body text-sm font-semibold text-ink/85 hover:text-ink">
         &larr; All subject folders
       </Link>
-      <h1 className="mt-3 font-display text-3xl text-ink">
+      <h1 className="page-title mt-4">
         {selected ? `${selected.code} · ${selected.name}` : "Browse resources"}
       </h1>
       <p className="mt-2 max-w-lg font-body text-ink/85">
@@ -64,18 +69,20 @@ function BrowseContent() {
       </p>
 
       {/* Filters */}
-      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="panel mt-7 grid grid-cols-2 gap-3 p-3 lg:grid-cols-[2fr_1.4fr_1fr_1fr]">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          aria-label="Search title or subject code"
           placeholder="Search title or subject code…"
-          className="rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink lg:col-span-1"
+          className="field col-span-2 lg:col-span-1"
         />
         <select
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink"
+          aria-label="Subject"
+          className="field col-span-2 lg:col-span-1"
         >
           <option value="all">All subjects</option>
           {TRACKS.map((t) => (
@@ -91,9 +98,10 @@ function BrowseContent() {
         <select
           value={yearLevel}
           onChange={(e) => setYearLevel(e.target.value)}
-          className="rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink"
+          aria-label="Year level"
+          className="field"
         >
-          <option value="all">All year levels</option>
+          <option value="all">All years</option>
           {YEAR_LEVELS.map((y) => (
             <option key={y} value={y}>
               {y}
@@ -103,7 +111,8 @@ function BrowseContent() {
         <select
           value={resourceType}
           onChange={(e) => setResourceType(e.target.value)}
-          className="rounded-sm border border-ink/20 bg-parchment-50 px-3 py-2 font-body text-sm text-ink outline-none focus:border-ink"
+          aria-label="Type"
+          className="field"
         >
           <option value="all">All types</option>
           {RESOURCE_TYPES.map((t) => (
@@ -121,11 +130,10 @@ function BrowseContent() {
         ) : loading ? (
           <p className="font-body text-sm text-ink/65">Loading the catalog…</p>
         ) : filtered.length === 0 ? (
-          <div className="rounded-sm border border-dashed border-ink/25 px-6 py-16 text-center">
-            <p className="font-display text-lg text-ink">Nothing filed here yet.</p>
-            <p className="mt-2 font-body text-sm text-ink/85">
-              Be the first to add a resource here.
-            </p>
+          <div className="panel px-6 py-14 text-center">
+            <p className="font-display text-xl font-semibold text-ink">Nothing matches yet.</p>
+            <p className="mt-2 font-body text-sm text-ink/85">Try fewer filters, or be the first to add a file here.</p>
+            <Link href="/upload" className="btn-primary mt-6">File a resource</Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
