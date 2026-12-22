@@ -35,7 +35,7 @@ export default function SignupPage() {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(cred.user, { displayName: name });
       await ensureUserProfile({ ...cred.user, displayName: name });
-      router.push("/browse");
+      router.push("/");
     } catch (err) {
       setError(readableAuthError(err));
     } finally {
@@ -43,9 +43,9 @@ export default function SignupPage() {
     }
   }
 
-  // Already signed in (for example right after coming back from Google): go to the library
+  // Already signed in (for example right after coming back from Google): go to the home page
   useEffect(() => {
-    if (user) router.replace("/browse");
+    if (user) router.replace("/");
   }, [user, router]);
 
   // Finishes a Google sign-in that came back from Google's page (phones)
@@ -55,7 +55,7 @@ export default function SignupPage() {
       .then(async (user) => {
         if (user) {
           await ensureUserProfile(user);
-          router.push("/browse");
+          router.push("/");
         }
       })
       .catch((err) => {
@@ -72,7 +72,7 @@ export default function SignupPage() {
       const user = await startGoogleSignIn(auth);
       if (user) {
         await ensureUserProfile(user);
-        router.push("/browse");
+        router.push("/");
       }
     } catch (err) {
       const msg = googleErrorMessage(err, "sign up");

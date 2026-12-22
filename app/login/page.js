@@ -26,7 +26,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push("/browse");
+      router.push("/");
     } catch (err) {
       setError(readableAuthError(err));
     } finally {
@@ -34,9 +34,9 @@ export default function LoginPage() {
     }
   }
 
-  // Already signed in (for example right after coming back from Google): go to the library
+  // Already signed in (for example right after coming back from Google): go to the home page
   useEffect(() => {
-    if (user) router.replace("/browse");
+    if (user) router.replace("/");
   }, [user, router]);
 
   // Finishes a Google sign-in that came back from Google's page (phones)
@@ -46,7 +46,7 @@ export default function LoginPage() {
       .then(async (user) => {
         if (user) {
           await ensureUserProfile(user);
-          router.push("/browse");
+          router.push("/");
         }
       })
       .catch((err) => {
@@ -63,7 +63,7 @@ export default function LoginPage() {
       const user = await startGoogleSignIn(auth);
       if (user) {
         await ensureUserProfile(user);
-        router.push("/browse");
+        router.push("/");
       }
     } catch (err) {
       const msg = googleErrorMessage(err, "sign in");
