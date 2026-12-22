@@ -101,7 +101,7 @@ export default function Navbar() {
             )}
             <div className="mt-2 border-t border-ink/20 pt-4">
               {user ? (
-                <button onClick={signOut} className="font-body text-ink">
+                <button onClick={() => { setOpen(false); signOut(); }} className="font-body text-ink">
                   Log out ({profile?.name || user.email})
                 </button>
               ) : (

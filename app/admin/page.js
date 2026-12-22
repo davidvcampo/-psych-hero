@@ -56,61 +56,42 @@ export default function AdminPage() {
     );
   }
 
-  async function handleApprove(r) {
+  // Runs one moderator action and says so if it didn't go through
+  async function act(r, action) {
     setBusyId(r.id);
     try {
-      await approveResource(r.id, r.uploaderUid);
+      await action();
+    } catch (err) {
+      window.alert(`That didn't go through. Check your internet, then check this item again.\n\n${err?.code || ""}`);
     } finally {
       setBusyId(null);
     }
   }
 
-  async function handleReject(r) {
+  function handleApprove(r) {
+    act(r, () => approveResource(r.id, r.uploaderUid));
+  }
+
+  function handleReject(r) {
     const reason = window.prompt("Reason for rejecting (shown to no one yet, logged for reference):", "");
     if (reason === null) return;
-    setBusyId(r.id);
-    try {
-      await rejectResource(r.id, reason);
-    } finally {
-      setBusyId(null);
-    }
+    act(r, () => rejectResource(r.id, reason));
   }
 
-  async function handleRemove(r) {
-    const ok = window.confirm(
-      `Remove "${r.title}" from the site? It will disappear from the catalog right away.`
-    );
-    if (!ok) return;
-    setBusyId(r.id);
-    try {
-      await removeResource(r.id, r.uploaderUid);
-    } finally {
-      setBusyId(null);
-    }
+  function handleRemove(r) {
+    const ok = window.confirm(`Remove "${r.title}" from the site? It will disappear from the catalog right away.`);
+    if (ok) act(r, () => removeResource(r.id, r.uploaderUid));
   }
 
-  async function handleRestore(r) {
-    setBusyId(r.id);
-    try {
-      await restoreResource(r.id, r.uploaderUid);
-    } finally {
-      setBusyId(null);
-    }
+  function handleRestore(r) {
+    act(r, () => restoreResource(r.id, r.uploaderUid));
   }
 
-  async function handleDeleteRecord(r) {
+  function handleDeleteRecord(r) {
     const ok = window.confirm(
       `Delete "${r.title}" from this list for good?\n\nThis can't be undone. The file itself stays in Cloudinary until you delete it there.`
     );
-    if (!ok) return;
-    setBusyId(r.id);
-    try {
-      await deleteRemovedResource(r.id);
-    } catch (err) {
-      window.alert("Couldn't delete it. Nothing was changed.");
-    } finally {
-      setBusyId(null);
-    }
+    if (ok) act(r, () => deleteRemovedResource(r.id));
   }
 
   const publishedShown = published.filter((r) =>

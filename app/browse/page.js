@@ -12,6 +12,7 @@ function BrowseContent() {
   const subjectParam = searchParams.get("subject") || "all";
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState(subjectParam);
   const [yearLevel, setYearLevel] = useState("all");
@@ -25,6 +26,9 @@ function BrowseContent() {
   useEffect(() => {
     const unsub = subscribeApprovedResources((docs) => {
       setResources(docs);
+      setLoading(false);
+    }, () => {
+      setFailed(true);
       setLoading(false);
     });
     return () => unsub();
@@ -112,7 +116,9 @@ function BrowseContent() {
 
       {/* Results */}
       <div className="mt-10">
-        {loading ? (
+        {failed ? (
+          <p className="font-body text-sm text-red-700">The catalog couldn&rsquo;t load. Check your internet and refresh the page.</p>
+        ) : loading ? (
           <p className="font-body text-sm text-ink/65">Loading the catalog…</p>
         ) : filtered.length === 0 ? (
           <div className="rounded-sm border border-dashed border-ink/25 px-6 py-16 text-center">

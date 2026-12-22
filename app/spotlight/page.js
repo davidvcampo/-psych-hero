@@ -6,10 +6,14 @@ import { subscribeTopContributors } from "@/lib/firestore";
 export default function SpotlightPage() {
   const [contributors, setContributors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const unsub = subscribeTopContributors((list) => {
       setContributors(list);
+      setLoading(false);
+    }, () => {
+      setFailed(true);
       setLoading(false);
     });
     return () => unsub();
@@ -25,7 +29,9 @@ export default function SpotlightPage() {
       </p>
 
       <div className="mt-10">
-        {loading ? (
+        {failed ? (
+          <p className="font-body text-sm text-red-700">The spotlight couldn&rsquo;t load. Check your internet and refresh the page.</p>
+        ) : loading ? (
           <p className="font-body text-sm text-ink/65">Loading…</p>
         ) : contributors.length === 0 ? (
           <div className="rounded-sm border border-dashed border-ink/25 px-6 py-16 text-center">
