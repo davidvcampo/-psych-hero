@@ -1,40 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { isEmbedded } from "@/lib/googleAuth";
-
-// Inside another website the button opens this page in its own tab instead,
-// because Google sign-in only works there.
-const buttonClass =
-  "flex w-full items-center justify-center gap-3 rounded-full border border-ink/20 bg-parchment-50 px-6 py-3 font-body text-sm font-medium text-ink transition hover:border-ink disabled:opacity-60";
-
-export default function GoogleButton({ path, busy, onClick }) {
-  const [embedded, setEmbedded] = useState(false);
-
-  useEffect(() => {
-    setEmbedded(isEmbedded());
-  }, []);
-
-  if (embedded) {
-    return (
-      <div className="mt-8">
-        <a href={path} target="_blank" rel="noopener" className={buttonClass}>
-          <GoogleIcon />
-          Continue with Google (new tab)
-        </a>
-        <p className="mt-2 font-body text-xs text-ink/85">
-          Google doesn&apos;t allow sign-in inside another website. Psych Hero will open in a new tab.
-          Tap &quot;Continue with Google&quot; there and keep using it in that tab.
-        </p>
-      </div>
-    );
-  }
-
+export default function GoogleButton({ busy, onClick, error }) {
   return (
-    <button type="button" onClick={onClick} disabled={busy} className={`mt-8 ${buttonClass}`}>
-      <GoogleIcon />
-      {busy ? "Connecting…" : "Continue with Google"}
-    </button>
+    <div className="mt-8">
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={busy}
+        className="flex w-full items-center justify-center gap-3 rounded-full border border-ink/20 bg-parchment-50 px-6 py-3 font-body text-sm font-medium text-ink transition hover:border-ink disabled:opacity-60"
+      >
+        <GoogleIcon />
+        {busy ? "Connecting…" : "Continue with Google"}
+      </button>
+      {error && <p className="mt-2 rounded-sm bg-red-50 px-3 py-2 font-body text-sm text-red-700">{error}</p>}
+    </div>
   );
 }
 

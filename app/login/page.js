@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [googleError, setGoogleError] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,13 +51,13 @@ export default function LoginPage() {
       })
       .catch((err) => {
         const msg = googleErrorMessage(err, "sign in");
-        if (msg) setError(msg);
+        if (msg) setGoogleError(msg);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleGoogleSignIn() {
-    setError("");
+    setGoogleError("");
     setGoogleBusy(true);
     try {
       const user = await startGoogleSignIn(auth);
@@ -66,7 +67,7 @@ export default function LoginPage() {
       }
     } catch (err) {
       const msg = googleErrorMessage(err, "sign in");
-      if (msg) setError(msg);
+      if (msg) setGoogleError(msg);
     } finally {
       setGoogleBusy(false);
     }
@@ -80,7 +81,7 @@ export default function LoginPage() {
         Use the account you registered with PsyMS.
       </p>
 
-      <GoogleButton path="/login" busy={googleBusy} onClick={handleGoogleSignIn} />
+      <GoogleButton busy={googleBusy} onClick={handleGoogleSignIn} error={googleError} />
 
       <div className="my-6 flex items-center gap-3">
         <div className="h-px flex-1 bg-ink/15" />
